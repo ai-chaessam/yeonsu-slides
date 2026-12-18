@@ -296,7 +296,19 @@
   .result-track{height:clamp(30px,4.6vw,52px);background:#ebebef;border-radius:999px;overflow:hidden}
   .result-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0071e3,#42a5f5);transition:width .9s cubic-bezier(.22,1,.36,1)}
   .result-row.mine .rname::after{content:" · 내 선택";color:#0071e3;font-size:.55em;font-weight:800}
-  @media(max-width:720px){.poll-grid{grid-template-columns:1fr}}
+  @media(max-width:720px){
+    .slide{padding-top:64px}
+    h2.title{font-size:28px}
+    .poll-grid{grid-template-columns:1fr;gap:10px;margin-top:20px}
+    .poll-btn{padding:14px 18px;border-radius:16px}
+    .poll-btn .name{font-size:19px}
+    .poll-btn .check{font-size:20px}
+    .poll-meta{margin-top:14px;font-size:15px}
+    .result-list{gap:14px;margin-top:22px}
+    .result-row .rname{font-size:20px}
+    .result-row .rpct{font-size:28px}
+    .result-track{height:26px}
+  }
 </style>
 </head>
 <body>
