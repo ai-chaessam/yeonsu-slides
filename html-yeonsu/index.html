@@ -152,6 +152,17 @@ footer .sp{flex:1}
 .cover-grad{background:linear-gradient(120deg,#0066cc,#af52de 55%,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent}
 .time-table td:first-child{font-weight:850;white-space:nowrap;color:var(--blue)}
 .status{font-size:13.5px;color:var(--sub);font-weight:650}
+/* 단계 등장: 강조·반전·결과 요소만 .reveal 로 표시해 하나씩 등장 (나머지는 처음부터 보임) */
+.reveal{transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.reveal:not(.shown){opacity:0;transform:translateY(26px) scale(.985);pointer-events:none;visibility:hidden}
+.reveal.shown{opacity:1;transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none}.reveal:not(.shown){transform:none}}
+#stepLabel{font-size:13px;color:var(--blue);font-weight:800;white-space:nowrap;min-width:52px;text-align:center}
+#autoBtn[aria-pressed="true"]{background:var(--blue);color:#fff}
+@media(max-width:640px){header{gap:6px;padding:10px}.chip{padding:6px 9px;font-size:12.5px}.hbtn{padding:8px 11px;font-size:13px}}
+/* 영상 슬라이드 */
+.video-wrap{background:#000;border-radius:26px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.18);max-width:340px;margin:0 auto;width:100%}
+.video-wrap video{display:block;width:100%;aspect-ratio:9/16;max-height:60dvh;object-fit:contain;background:#000}
 </style>
 </head>
 <body>
@@ -160,6 +171,7 @@ footer .sp{flex:1}
   <span class="brand">나만의 웹페이지 + HTML 수업자료</span>
   <span class="chip" id="timeChip">0:00–0:08 · 도입</span>
   <span class="sp"></span>
+  <button class="hbtn light" id="autoBtn" onclick="toggleAuto()" aria-pressed="false" title="켜면 강조 내용이 1.4초 간격으로 자동으로 등장합니다 (장 넘김은 수동)">⏱ 자동 등장 꺼짐</button>
   <button class="hbtn light" onclick="toggleToc(true)">☰ 목차</button>
 </header>
 
@@ -170,17 +182,36 @@ footer .sp{flex:1}
  <div class="wrap" style="text-align:center;align-items:center">
   <span class="pill b">2시간 교사 연수 · 눌러보며 배우는 교안</span>
   <h1 class="mt">나만의 웹페이지<br><span class="cover-grad">+ HTML 수업자료</span><br>만들기</h1>
-  <p class="lead">PPT를 “보는” 연수는 끝. 오늘은 다 같이 눌러서<br>화면이 바뀌는 자료를 직접 만들어 봅니다.</p>
-  <div class="row" style="justify-content:center">
+  <p class="lead reveal">PPT를 “보는” 연수는 끝. 오늘은 다 같이 눌러서<br>화면이 바뀌는 자료를 직접 만들어 봅니다.</p>
+  <div class="row reveal" style="justify-content:center">
     <span class="chip gray">강사 · 채GPT쌤 (오늘만 쓰는 별명입니다)</span>
     <span class="chip gray">준비물 · 폰 또는 노트북</span>
     <span class="chip gray">결과물 · 내 링크 1개</span>
   </div>
-  <p class="small mt">방향키 · 스페이스 · 클릭 · 스와이프로 넘기세요. 오른쪽 위 목차에서 바로 이동할 수도 있어요.</p>
+  <p class="small mt">클릭 · 스페이스 · → 를 누르면 강조 내용만 하나씩 등장하고, 다 나오면 다음 장으로 넘어갑니다. ← 는 한 단계 되돌리기예요.</p>
  </div>
 </section>
 
-<!-- 2 목차 -->
+<!-- 2 뮤즈로 만든 영상 -->
+<section class="slide" data-title="뮤즈로 만든 영상 · HTML 안에 영상도 바로" data-time="0:00–0:08" data-sec="도입">
+ <div class="wrap">
+  <div class="eyebrow">도입 · 먼저 눈으로 확인</div>
+  <h2>이 영상, 뮤즈로 만들었습니다</h2>
+  <div class="grid2" style="align-items:center">
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" src="https://html-yeonsu.chaessam.workers.dev/muse-video.mp4" aria-label="뮤즈로 만든 공간 소개 영상"></video>
+    </div>
+    <div>
+      <p class="lead" style="font-size:19px">그리고 지금 보시는 이 화면처럼, <b>HTML 안에 영상도 바로</b> 넣을 수 있어요. 영상 파일을 HTML 옆에 두고 상대경로로 연결하면, 링크 하나로 자료와 영상이 함께 열립니다.</p>
+      <div class="prompt" id="p-video">HTML 수업자료 안에 내가 가진 영상 파일(muse-video.mp4)을 넣어줘. &lt;video controls playsinline&gt; 태그로 상대경로 임베드하고, 세로 영상 비율을 유지한 채 모바일 한 화면에 맞게 해줘. 영상 위에 제목과 한 줄 설명을 넣고, 파일이 없어도 레이아웃이 깨지지 않게 해줘.</div>
+      <div class="row mt"><button class="btn" onclick="copyText('p-video',this)">📋 뮤즈 프롬프트 복사</button></div>
+      <div class="warn mt reveal">⚠️ <b>배포할 때 주의:</b> HTML만 올리면 영상이 안 나옵니다. <span class="mono">muse-video.mp4</span> 파일도 같은 폴더에 함께 올려야 해요. (GitHub Pages · Cloudflare 모두 동일)</div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 목차 -->
 <section class="slide" data-title="목차 · 오늘의 여정" data-time="0:00–0:08" data-sec="도입">
  <div class="wrap">
   <div class="eyebrow">목차</div>
@@ -217,7 +248,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 4 약속/개인정보 -->
+<!-- 5 약속/개인정보 -->
 <section class="slide" data-title="오늘의 약속 · 개인정보 주의" data-time="0:00–0:08" data-sec="도입">
  <div class="wrap">
   <div class="eyebrow">시작 전에</div>
@@ -227,11 +258,11 @@ footer .sp{flex:1}
     <div class="card"><div class="icon">🐣</div><h3>초보 기준으로</h3><p class="small">코드를 외우지 않습니다. AI에게 잘 시키는 법만 익히면 됩니다.</p></div>
     <div class="card"><div class="icon">🔒</div><h3>개인정보는 빼고</h3><p class="small">학생 실명 · 성적 · 얼굴 사진 · 연락처는 입력하지 마세요. 닉네임과 가상의 예시로 충분합니다.</p></div>
   </div>
-  <div class="warn mt">⚠️ <b>개인정보 주의:</b> 오늘 쓰는 설문 · 퀴즈 · 메모는 연수 참여용입니다. 실제 수업에 쓸 때도 학생 개인정보를 수집하지 않는 방식으로 설계하세요. 이름이 필요하면 별명이나 번호를 쓰면 됩니다.</div>
+  <div class="warn mt reveal">⚠️ <b>개인정보 주의:</b> 오늘 쓰는 설문 · 퀴즈 · 메모는 연수 참여용입니다. 실제 수업에 쓸 때도 학생 개인정보를 수집하지 않는 방식으로 설계하세요. 이름이 필요하면 별명이나 번호를 쓰면 됩니다.</div>
  </div>
 </section>
 
-<!-- 5 뮤즈 설치 1 -->
+<!-- 6 뮤즈 설치 1 -->
 <section class="slide" data-title="뮤즈 설치 ① 가입과 설치" data-time="0:08–0:20" data-sec="뮤즈 설치 실습">
  <div class="wrap">
   <div class="eyebrow">뮤즈 설치 실습 ①</div>
@@ -242,11 +273,11 @@ footer .sp{flex:1}
     <div class="card"><span class="pill b">STEP 2</span><h3 class="mt">앱 설치 / 로그인</h3><p class="small">폰 앱 또는 PC에서 로그인합니다. 연수 중에는 폰과 노트북 중 편한 쪽을 쓰세요.</p></div>
     <div class="card"><span class="pill b">STEP 3</span><h3 class="mt">인사 건네기</h3><p class="small">첫 메시지를 보내면 준비 완료. 다음 장에서 바로 시켜 봅니다.</p></div>
   </div>
-  <div class="fun mt">💡 막히면 손을 들어 주세요. 설치에서 막히는 건 실력이 아니라 순서 문제인 경우가 대부분이에요.</div>
+  <div class="fun mt reveal">💡 막히면 손을 들어 주세요. 설치에서 막히는 건 실력이 아니라 순서 문제인 경우가 대부분이에요.</div>
  </div>
 </section>
 
-<!-- 6 뮤즈 설치 2 -->
+<!-- 7 뮤즈 설치 2 -->
 <section class="slide" data-title="뮤즈 설치 ② 첫 프롬프트 실습" data-time="0:08–0:20" data-sec="뮤즈 설치 실습">
  <div class="wrap">
   <div class="eyebrow">뮤즈 설치 실습 ②</div>
@@ -256,7 +287,7 @@ footer .sp{flex:1}
       <div class="prompt" id="p-first">나는 초등학교 선생님이야. 오늘 연수에서 나만의 웹페이지와 HTML 수업자료를 만들 거야. 내가 만들면 좋을 수업자료 아이디어 3개를, 학년과 과목을 물어본 뒤 추천해줘.</div>
       <div class="row mt"><button class="btn" onclick="copyText('p-first',this)">📋 프롬프트 복사</button></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>설치 완료 체크리스트</h3>
       <ul class="clean mt">
         <li>로그인해서 대화 화면이 보인다</li>
@@ -270,7 +301,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 7 설문 선택 -->
+<!-- 8 설문 선택 -->
 <section class="slide" data-title="실시간 설문 · 선택하기" data-time="0:20–0:30" data-sec="실시간 참여">
  <div class="wrap">
   <div class="eyebrow">실시간 설문</div>
@@ -278,17 +309,17 @@ footer .sp{flex:1}
   <p class="lead" style="font-size:18px">폰으로 이 화면을 열고 하나만 눌러 주세요. 결과는 다음 장에서 같이 봅니다.</p>
   <div class="poll-grid" id="pollOpts"></div>
   <p class="status mt" id="pollStatus">선택하면 바로 집계됩니다. 마음을 바꾸면 다시 눌러도 돼요.</p>
-  <div class="fun mt">🎯 교실 활용: 수업 도입에서 “오늘 뭐가 제일 궁금해?”를 묻고, 결과에 따라 설명 순서를 바꾸면 아이들 눈이 달라집니다.</div>
+  <div class="fun mt reveal">🎯 교실 활용: 수업 도입에서 “오늘 뭐가 제일 궁금해?”를 묻고, 결과에 따라 설명 순서를 바꾸면 아이들 눈이 달라집니다.</div>
  </div>
 </section>
 
-<!-- 8 설문 결과 -->
+<!-- 9 설문 결과 -->
 <section class="slide" data-title="실시간 설문 · 결과 그래프" data-time="0:20–0:30" data-sec="실시간 참여">
  <div class="wrap">
   <div class="eyebrow">실시간 설문 결과</div>
   <h2>우리 선생님들의 선택</h2>
   <p class="status" id="pollTotal">응답을 불러오는 중…</p>
-  <div class="card mt"><div id="pollChart"></div></div>
+  <div class="card mt reveal"><div id="pollChart"></div></div>
   <div class="row mt">
     <button class="btn light" onclick="loadPoll()">↻ 새로고침</button>
     <span class="small">이 장에 머무는 동안 2.5초마다 자동으로 갱신됩니다. 늦게 누른 분의 표도 막대가 자라며 반영돼요.</span>
@@ -296,7 +327,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 9 워드클라우드 -->
+<!-- 10 워드클라우드 -->
 <section class="slide" data-title="워드클라우드 · AI 하면 떠오르는 단어" data-time="0:20–0:30" data-sec="실시간 참여">
  <div class="wrap top">
   <div class="eyebrow">워드클라우드</div>
@@ -312,16 +343,16 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 10 모션 1 키네틱 타이포 -->
+<!-- 11 모션 1 키네틱 타이포 -->
 <section class="slide" data-title="모션그래픽 ① 키네틱 타이포" data-time="0:30–0:48" data-sec="모션그래픽 5종">
  <div class="wrap top">
   <div class="eyebrow">모션그래픽 ① / 5</div>
   <h2>키네틱 타이포</h2>
   <p class="lead" style="font-size:18px">글자가 한 자씩 튀어 오르며 제목이 “등장”합니다. 발표 첫 장, 단원 도입, 후킹 문구에 강력해요.</p>
-  <div class="card"><div class="kinetic" id="kinetic">오늘은 내가 만든다!</div>
+  <div class="card reveal"><div class="kinetic" id="kinetic">오늘은 내가 만든다!</div>
   <div class="row" style="justify-content:center"><button class="btn" onclick="playKinetic()">▶ 다시 재생</button></div></div>
   <div class="grid2 mt">
-    <div class="fun">🏫 <b>교실 예시:</b> “분수의 비밀” 같은 단원 제목, 받아쓰기 정답 공개, 학급 구호 등장 장면.</div>
+    <div class="fun reveal">🏫 <b>교실 예시:</b> “분수의 비밀” 같은 단원 제목, 받아쓰기 정답 공개, 학급 구호 등장 장면.</div>
     <div>
       <div class="prompt" id="p-kinetic">HTML 한 파일로 키네틱 타이포 슬라이드를 만들어줘. 제목 "분수의 비밀"이 한 글자씩 튀어 오르며 나타나고, 다시 재생 버튼이 있게 해줘. 밝은 배경에 큰 글씨, 모바일에서도 한 화면에 맞게 해줘.</div>
       <button class="btn dark mt" onclick="copyText('p-kinetic',this)">📋 뮤즈 프롬프트 복사</button>
@@ -330,13 +361,13 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 11 모션 2 카운트업 -->
+<!-- 12 모션 2 카운트업 -->
 <section class="slide" data-title="모션그래픽 ② 숫자 카운트업 + 그래프" data-time="0:30–0:48" data-sec="모션그래픽 5종">
  <div class="wrap top">
   <div class="eyebrow">모션그래픽 ② / 5</div>
   <h2>숫자 카운트업 + 그래프</h2>
   <p class="lead" style="font-size:18px">숫자가 0에서 차오르고 막대가 함께 자라면, 통계가 “이야기”가 됩니다.</p>
-  <div class="card">
+  <div class="card reveal">
     <div class="grid3" style="text-align:center">
       <div><div class="big-num count" data-target="98" data-suffix="%">0%</div><p class="small">수업 참여도</p></div>
       <div><div class="big-num count" data-target="1240" data-suffix="회">0회</div><p class="small">게임 플레이</p></div>
@@ -349,7 +380,7 @@ footer .sp{flex:1}
     <div class="row"><button class="btn" onclick="playCount()">▶ 다시 재생</button></div>
   </div>
   <div class="grid2 mt">
-    <div class="fun">🏫 <b>교실 예시:</b> 학급 독서량, 분리수거 실천율, 수학 단원 성취도 변화를 보여줄 때.</div>
+    <div class="fun reveal">🏫 <b>교실 예시:</b> 학급 독서량, 분리수거 실천율, 수학 단원 성취도 변화를 보여줄 때.</div>
     <div>
       <div class="prompt" id="p-count">HTML 한 파일로 숫자 카운트업 슬라이드를 만들어줘. 큰 숫자 3개가 0부터 목표값까지 올라가고, 아래 막대그래프 2개가 함께 차오르게 해줘. 다시 재생 버튼 포함, 밝은 Apple 스타일로.</div>
       <button class="btn dark mt" onclick="copyText('p-count',this)">📋 뮤즈 프롬프트 복사</button>
@@ -358,13 +389,13 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 12 모션 3 카드 뒤집기 -->
+<!-- 13 모션 3 카드 뒤집기 -->
 <section class="slide" data-title="모션그래픽 ③ 카드 뒤집기" data-time="0:30–0:48" data-sec="모션그래픽 5종">
  <div class="wrap top">
   <div class="eyebrow">모션그래픽 ③ / 5</div>
   <h2>카드 뒤집기</h2>
   <p class="lead" style="font-size:18px">질문을 보고 생각한 뒤, 카드를 눌러 답을 확인합니다. “궁금해서 눌러보는” 힘이 있어요. 직접 눌러 보세요!</p>
-  <div class="grid3">
+  <div class="grid3 reveal">
     <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
       <div class="flip-face flip-front"><span>❓</span>HTML은 무엇의 약자일까요?<span class="small" style="color:#dbeafe">눌러서 확인</span></div>
       <div class="flip-face flip-back">HyperText<br>Markup Language<br><span class="small">웹페이지의 뼈대를 만드는 언어</span></div>
@@ -379,7 +410,7 @@ footer .sp{flex:1}
     </div></div>
   </div>
   <div class="grid2 mt">
-    <div class="fun">🏫 <b>교실 예시:</b> 영어 단어 카드, 사회 용어 퀴즈, 과학 개념 확인, 속담 앞부분 맞히기.</div>
+    <div class="fun reveal">🏫 <b>교실 예시:</b> 영어 단어 카드, 사회 용어 퀴즈, 과학 개념 확인, 속담 앞부분 맞히기.</div>
     <div>
       <div class="prompt" id="p-flip">HTML 한 파일로 카드 뒤집기 퀴즈를 만들어줘. 카드 6장, 앞면은 영어 단어, 뒷면은 뜻과 예문. 누르면 3D로 뒤집히고, 모바일 터치도 되게 해줘. 단어는 초등 5학년 수준으로 골라줘.</div>
       <button class="btn dark mt" onclick="copyText('p-flip',this)">📋 뮤즈 프롬프트 복사</button>
@@ -388,13 +419,13 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 13 모션 4 SVG 선그리기 -->
+<!-- 14 모션 4 SVG 선그리기 -->
 <section class="slide" data-title="모션그래픽 ④ SVG 선 그리기" data-time="0:30–0:48" data-sec="모션그래픽 5종">
  <div class="wrap top">
   <div class="eyebrow">모션그래픽 ④ / 5</div>
   <h2>SVG 선 그리기</h2>
   <p class="lead" style="font-size:18px">선이 스르륵 그려지며 그림이 완성됩니다. 경로, 도형, 글자 획순을 보여주기 딱 좋아요.</p>
-  <div class="card svg-stage" id="svgStage">
+  <div class="card svg-stage reveal" id="svgStage">
     <svg viewBox="0 0 640 260" style="width:100%;height:auto;display:block" role="img" aria-label="산과 해, 탐험 경로가 선으로 그려지는 예시">
       <circle class="draw-path d3" pathLength="100" cx="540" cy="62" r="34" fill="none" stroke="#ff9500" stroke-width="7" stroke-linecap="round"/>
       <path class="draw-path" pathLength="100" d="M30 225 L185 85 L275 170 L385 60 L520 225" fill="none" stroke="#0066cc" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -404,7 +435,7 @@ footer .sp{flex:1}
     <div class="row"><button class="btn" onclick="playSvg()">▶ 선 다시 그리기</button><span class="small">산맥 → 탐험 경로 → 해와 체크 순서로 그려집니다.</span></div>
   </div>
   <div class="grid2 mt">
-    <div class="fun">🏫 <b>교실 예시:</b> 지도에서 이동 경로 그리기, 도형 작도 순서, 한자·알파벳 획순, 그래프 축 그리기.</div>
+    <div class="fun reveal">🏫 <b>교실 예시:</b> 지도에서 이동 경로 그리기, 도형 작도 순서, 한자·알파벳 획순, 그래프 축 그리기.</div>
     <div>
       <div class="prompt" id="p-svg">HTML 한 파일로 SVG 선 그리기 애니메이션을 만들어줘. 우리나라 지도 위 탐험 경로가 선으로 스르륵 그려지고, 도착 지점에 별이 나타나는 장면으로 해줘. 다시 재생 버튼 포함.</div>
       <button class="btn dark mt" onclick="copyText('p-svg',this)">📋 뮤즈 프롬프트 복사</button>
@@ -413,13 +444,13 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 14 모션 5 전후 슬라이더 -->
+<!-- 15 모션 5 전후 슬라이더 -->
 <section class="slide" data-title="모션그래픽 ⑤ 전후 비교 슬라이더" data-time="0:30–0:48" data-sec="모션그래픽 5종">
  <div class="wrap top">
   <div class="eyebrow">모션그래픽 ⑤ / 5</div>
   <h2>전후 비교 슬라이더</h2>
   <p class="lead" style="font-size:18px">아래 슬라이더를 밀어 보세요. “전”과 “후”를 손으로 비교하면 변화가 몸으로 느껴집니다.</p>
-  <div class="ba" id="baBox">
+  <div class="ba reveal" id="baBox">
     <span class="ba-tag" style="left:14px">전 · 밋밋한 자료</span>
     <span class="ba-tag" style="right:14px;background:#0066cc">후 · 눌러보는 자료</span>
     <div class="ba-layer ba-before">
@@ -435,7 +466,7 @@ footer .sp{flex:1}
     <input type="range" id="baRange" min="0" max="100" value="50" aria-label="전후 비교 슬라이더">
   </div>
   <div class="grid2 mt">
-    <div class="fun">🏫 <b>교실 예시:</b> 글 고쳐쓰기 전후, 계절 변화, 실험 전후, 미술 작품 수정 과정 비교.</div>
+    <div class="fun reveal">🏫 <b>교실 예시:</b> 글 고쳐쓰기 전후, 계절 변화, 실험 전후, 미술 작품 수정 과정 비교.</div>
     <div>
       <div class="prompt" id="p-ba">HTML 한 파일로 전후 비교 슬라이더를 만들어줘. 왼쪽은 고치기 전 글, 오른쪽은 고친 후 글을 넣고, 슬라이더를 밀면 경계가 움직이며 비교되게 해줘. 모바일 터치 지원, 밝은 디자인으로.</div>
       <button class="btn dark mt" onclick="copyText('p-ba',this)">📋 뮤즈 프롬프트 복사</button>
@@ -444,7 +475,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 15 HTML 기초 비유 -->
+<!-- 16 HTML 기초 비유 -->
 <section class="slide" data-title="HTML 기초 ① 집 짓기 비유" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
  <div class="wrap">
   <div class="eyebrow">HTML 기초 ①</div>
@@ -454,11 +485,11 @@ footer .sp{flex:1}
     <div class="card"><div class="icon">🎨</div><span class="pill p">CSS</span><h3 class="mt">인테리어</h3><p class="small">벽지 색, 가구 배치, 글자 크기. 어떻게 보일지를 정합니다.</p></div>
     <div class="card"><div class="icon">💡</div><span class="pill o">JavaScript</span><h3 class="mt">전기 · 수도 · 초인종</h3><p class="small">버튼을 누르면 불이 켜지듯, 눌렀을 때 무슨 일이 일어날지를 정합니다.</p></div>
   </div>
-  <div class="fun mt">🏠 오늘 만드는 파일 하나(index.html) 안에 뼈대 · 인테리어 · 전기까지 다 들어갑니다. 그래서 “단일 파일”이라고 불러요. 복사해서 보내기도 쉽죠.</div>
+  <div class="fun mt reveal">🏠 오늘 만드는 파일 하나(index.html) 안에 뼈대 · 인테리어 · 전기까지 다 들어갑니다. 그래서 “단일 파일”이라고 불러요. 복사해서 보내기도 쉽죠.</div>
  </div>
 </section>
 
-<!-- 16 HTML 기초 태그 -->
+<!-- 17 HTML 기초 태그 -->
 <section class="slide" data-title="HTML 기초 ② 태그 맛보기" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
  <div class="wrap">
   <div class="eyebrow">HTML 기초 ②</div>
@@ -474,13 +505,13 @@ footer .sp{flex:1}
         <li><span><b>&lt;button&gt;</b> = 누르는 버튼</span></li>
         <li><span>여는 태그와 닫는 태그가 한 쌍</span></li>
       </ul>
-      <p class="small mt">외울 필요 없습니다. “제목을 더 크게”, “버튼을 파랗게”처럼 말로 시키고, 결과만 확인하면 돼요. 코드를 읽을 수 있으면 고칠 곳을 콕 집어 말할 수 있어 훨씬 빨라집니다.</p>
+      <p class="small mt reveal">외울 필요 없습니다. “제목을 더 크게”, “버튼을 파랗게”처럼 말로 시키고, 결과만 확인하면 돼요. 코드를 읽을 수 있으면 고칠 곳을 콕 집어 말할 수 있어 훨씬 빨라집니다.</p>
     </div>
   </div>
  </div>
 </section>
 
-<!-- 17 프롬프트 작성법 -->
+<!-- 18 프롬프트 작성법 -->
 <section class="slide" data-title="프롬프트 작성법 · 다섯 재료" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
  <div class="wrap top">
   <div class="eyebrow">프롬프트 작성법</div>
@@ -491,13 +522,13 @@ footer .sp{flex:1}
     <div class="card"><span class="pill o">3 목표</span><h3 class="mt">무엇을</h3><p class="small">“동물·식물 분류 게임”</p></div>
     <div class="card"><span class="pill p">4 조건</span><h3 class="mt">어떻게</h3><p class="small">“큰 글씨, 터치 지원, 한 화면”</p></div>
   </div>
-  <div class="card mt"><span class="pill r">5 형식</span><h3 class="mt">어떤 모양으로 받을지</h3>
+  <div class="card mt reveal"><span class="pill r">5 형식</span><h3 class="mt">어떤 모양으로 받을지</h3>
   <p class="small">“HTML 단일 파일 하나로 만들어줘. 개인정보 입력 칸은 넣지 마.” — 형식을 정해 주면 결과물이 바로 쓸 수 있는 모양으로 옵니다.</p></div>
-  <div class="fun mt">🍳 요리 주문과 같아요. “맛있는 거”보다 “초등학생이 먹을, 맵지 않은, 10분 안에 나오는 김밥”이 훨씬 정확하죠.</div>
+  <div class="fun mt reveal">🍳 요리 주문과 같아요. “맛있는 거”보다 “초등학생이 먹을, 맵지 않은, 10분 안에 나오는 김밥”이 훨씬 정확하죠.</div>
  </div>
 </section>
 
-<!-- 18 프롬프트 예시 -->
+<!-- 19 프롬프트 예시 -->
 <section class="slide" data-title="프롬프트 예시 · 아쉬운 vs 좋은" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
  <div class="wrap top">
   <div class="eyebrow">프롬프트 예시</div>
@@ -506,7 +537,7 @@ footer .sp{flex:1}
     <div class="card" style="background:#fff5f5"><span class="pill r">아쉬운 프롬프트</span>
       <p class="mt" style="font-size:18px;line-height:1.6">“분류 게임 만들어줘.”</p>
       <p class="small">학년? 과목? 기기? 아무것도 몰라서 AI가 알아서 추측합니다. 결과는 대개 “어딘가 아쉬운” 모양.</p></div>
-    <div class="card" style="background:#f2fbf5"><span class="pill g">좋은 프롬프트</span>
+    <div class="card reveal" style="background:#f2fbf5"><span class="pill g">좋은 프롬프트</span>
       <div class="prompt mt" id="p-good">초등 3학년 과학 수업용 HTML 단일 파일 분류 게임을 만들어줘. 동물·식물·물건 카드 9장을 드래그(터치 포함)해서 알맞은 칸에 넣고, 맞으면 칭찬 문구와 점수가 올라가게 해줘. 큰 글씨, 밝은 색, 모바일 한 화면에 맞추고 개인정보 입력은 넣지 마.</div>
       <button class="btn green mt" onclick="copyText('p-good',this)">📋 복사해서 써보기</button></div>
   </div>
@@ -514,7 +545,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 19 드래그 분류 게임 -->
+<!-- 20 드래그 분류 게임 -->
 <section class="slide" data-title="드래그 분류 게임 · 동물 식물 물건" data-time="1:02–1:20" data-sec="교실 참여 기능">
  <div class="wrap top">
   <div class="eyebrow">교실 참여 기능 · 드래그 분류 게임</div>
@@ -534,7 +565,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 20 실시간 퀴즈 -->
+<!-- 21 실시간 퀴즈 -->
 <section class="slide" data-title="실시간 퀴즈 · 3문항 도전" data-time="1:02–1:20" data-sec="교실 참여 기능">
  <div class="wrap top">
   <div class="eyebrow">실시간 퀴즈</div>
@@ -548,17 +579,17 @@ footer .sp{flex:1}
       <p class="small">별명을 넣고 시작을 누르면 문제가 나옵니다. 정답 100점 + 빠를수록 보너스 최대 50점. 끝나면 점수가 리더보드로 전송돼요.</p>
     </div>
   </div>
-  <div class="fun mt">🏫 교실 활용: 단원 마무리 3문항, 안전 교육 확인, 맞춤법 대결. 별명을 쓰면 개인정보 걱정 없이 신나게 할 수 있어요.</div>
+  <div class="fun mt reveal">🏫 교실 활용: 단원 마무리 3문항, 안전 교육 확인, 맞춤법 대결. 별명을 쓰면 개인정보 걱정 없이 신나게 할 수 있어요.</div>
  </div>
 </section>
 
-<!-- 21 리더보드 -->
+<!-- 22 리더보드 -->
 <section class="slide" data-title="퀴즈 리더보드 · 순위 발표" data-time="1:02–1:20" data-sec="교실 참여 기능">
  <div class="wrap top">
   <div class="eyebrow">퀴즈 리더보드</div>
   <h2>🏆 오늘의 순위</h2>
   <p class="status" id="leaderStatus">순위를 불러오는 중…</p>
-  <div class="card mt"><div id="leaders"><p class="small">아직 기록이 없어요. 앞 장에서 퀴즈를 마치고 돌아오세요!</p></div></div>
+  <div class="card mt reveal" id="leadersCard"><div id="leaders"><p class="small">아직 기록이 없어요. 앞 장에서 퀴즈를 마치고 돌아오세요!</p></div></div>
   <div class="row mt">
     <button class="btn light" onclick="loadLeaders(true)">↻ 순위 새로고침</button>
     <button class="btn pink" onclick="confettiBurst()">🎉 컨페티 한 번 더</button>
@@ -566,7 +597,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 22 룰렛 -->
+<!-- 23 룰렛 -->
 <section class="slide" data-title="룰렛 · 발표자 뽑기" data-time="1:02–1:20" data-sec="교실 참여 기능">
  <div class="wrap top">
   <div class="eyebrow">룰렛 · 발표자 뽑기</div>
@@ -584,11 +615,11 @@ footer .sp{flex:1}
     </div>
     <div class="wheel-box"><canvas id="wheel" width="640" height="640"></canvas></div>
   </div>
-  <p class="small mt">교실 활용: 발표자 뽑기, 모둠 순서, 청소 당번, 경품 추첨. “선생님이 골랐다”는 원망이 사라지는 마법의 도구입니다.</p>
+  <p class="small mt reveal">교실 활용: 발표자 뽑기, 모둠 순서, 청소 당번, 경품 추첨. “선생님이 골랐다”는 원망이 사라지는 마법의 도구입니다.</p>
  </div>
 </section>
 
-<!-- 23 화이트보드 메모 -->
+<!-- 24 화이트보드 메모 -->
 <section class="slide" data-title="화이트보드 메모지 · 분류 토의" data-time="1:02–1:20" data-sec="교실 참여 기능">
  <div class="wrap top">
   <div class="eyebrow">화이트보드 메모지</div>
@@ -611,7 +642,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 24 실습 개요 -->
+<!-- 25 실습 개요 -->
 <section class="slide" data-title="내 웹페이지 실습 ① 주제 정하기" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
  <div class="wrap">
   <div class="eyebrow">내 웹페이지 만들기 실습 ①</div>
@@ -622,11 +653,11 @@ footer .sp{flex:1}
     <div class="card"><div class="icon">📖</div><h3>자료형</h3><p class="small">단원 핵심 정리, 전후 비교, 모션 제목 슬라이드</p></div>
     <div class="card"><div class="icon">🏠</div><h3>학급형</h3><p class="small">우리 반 소개, 시간표, 칭찬 룰렛, 공지 페이지</p></div>
   </div>
-  <div class="warn mt">🎯 주제 정하기 팁: “학년 + 과목 + 한 가지 기능”으로 좁히세요. 예) “4학년 수학 분수 카드 뒤집기”. 좁을수록 오늘 안에 완성됩니다.</div>
+  <div class="warn mt reveal">🎯 주제 정하기 팁: “학년 + 과목 + 한 가지 기능”으로 좁히세요. 예) “4학년 수학 분수 카드 뒤집기”. 좁을수록 오늘 안에 완성됩니다.</div>
  </div>
 </section>
 
-<!-- 25 실습 프롬프트 템플릿 -->
+<!-- 26 실습 프롬프트 템플릿 -->
 <section class="slide" data-title="내 웹페이지 실습 ② 뮤즈에게 시키기" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
  <div class="wrap top">
   <div class="eyebrow">내 웹페이지 만들기 실습 ②</div>
@@ -639,7 +670,7 @@ footer .sp{flex:1}
     <button class="btn" onclick="copyText('p-template',this)">📋 템플릿 복사</button>
     <span class="small">복사 → 뮤즈에 붙여넣기 → [빈칸]만 내 주제로 바꾸기. 그다음은 결과를 열어 보고 고칠 점을 말로 지시하면 됩니다.</span>
   </div>
-  <div class="grid3 mt">
+  <div class="grid3 mt reveal">
     <div class="card"><h3>고치기 주문 예시 1</h3><p class="small">“제목을 더 크게, 버튼은 파란색으로 바꿔줘.”</p></div>
     <div class="card"><h3>고치기 주문 예시 2</h3><p class="small">“문제가 너무 어려워. 한 단계 쉽게 바꿔줘.”</p></div>
     <div class="card"><h3>고치기 주문 예시 3</h3><p class="small">“폰에서 글자가 잘려. 한 화면에 맞게 줄여줘.”</p></div>
@@ -647,7 +678,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 26 실습 다듬기 -->
+<!-- 27 실습 다듬기 -->
 <section class="slide" data-title="내 웹페이지 실습 ③ 다듬기 체크리스트" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
  <div class="wrap">
   <div class="eyebrow">내 웹페이지 만들기 실습 ③</div>
@@ -661,11 +692,11 @@ footer .sp{flex:1}
       <li><span><b>오탈자를 읽어 봤는가</b> — AI도 가끔 틀립니다. 선생님 눈이 최종 검수!</span></li>
     </ul>
   </div>
-  <div class="fun mt">🧑‍🤝‍🧑 옆 선생님과 링크를 바꿔 열어 보세요. 만든 사람은 안 보이는 불편함이, 처음 보는 사람에게는 바로 보입니다.</div>
+  <div class="fun mt reveal">🧑‍🤝‍🧑 옆 선생님과 링크를 바꿔 열어 보세요. 만든 사람은 안 보이는 불편함이, 처음 보는 사람에게는 바로 보입니다.</div>
  </div>
 </section>
 
-<!-- 27 배포 GitHub Pages -->
+<!-- 28 배포 GitHub Pages -->
 <section class="slide" data-title="배포 ① GitHub Pages" data-time="1:45–1:55" data-sec="배포">
  <div class="wrap">
   <div class="eyebrow">배포 ① · GitHub Pages</div>
@@ -680,14 +711,14 @@ footer .sp{flex:1}
       </ol>
     </div>
     <div>
-      <div class="fun">📌 <b>이럴 때 추천:</b> 수업자료·소개 페이지처럼 “보여주는” 페이지. 무료이고, 링크가 안정적이며, 수정하면 바로 반영됩니다.</div>
-      <div class="warn mt">⚠️ 공개 저장소는 누구나 볼 수 있습니다. 학생 개인정보·내부 문서는 절대 올리지 마세요.</div>
+      <div class="fun reveal">📌 <b>이럴 때 추천:</b> 수업자료·소개 페이지처럼 “보여주는” 페이지. 무료이고, 링크가 안정적이며, 수정하면 바로 반영됩니다.</div>
+      <div class="warn mt reveal">⚠️ 공개 저장소는 누구나 볼 수 있습니다. 학생 개인정보·내부 문서는 절대 올리지 마세요.</div>
     </div>
   </div>
  </div>
 </section>
 
-<!-- 28 배포 Cloudflare -->
+<!-- 29 배포 Cloudflare -->
 <section class="slide" data-title="배포 ② Cloudflare + 비교" data-time="1:45–1:55" data-sec="배포">
  <div class="wrap top">
   <div class="eyebrow">배포 ② · Cloudflare</div>
@@ -702,11 +733,11 @@ footer .sp{flex:1}
     <tr><td><b>비용</b></td><td>무료</td><td>무료 범위 내 충분</td></tr>
    </table>
   </div>
-  <div class="fun mt">🧭 추천 순서: 먼저 GitHub Pages로 링크 공유를 익히고, “다 같이 눌러서 모으고 싶다”는 욕심이 생기면 Cloudflare로 넓히세요. 오늘 교안도 그 조합입니다.</div>
+  <div class="fun mt reveal">🧭 추천 순서: 먼저 GitHub Pages로 링크 공유를 익히고, “다 같이 눌러서 모으고 싶다”는 욕심이 생기면 Cloudflare로 넓히세요. 오늘 교안도 그 조합입니다.</div>
  </div>
 </section>
 
-<!-- 29 수료 카드 -->
+<!-- 30 수료 카드 -->
 <section class="slide" data-title="수료 카드 · 이름 넣어 다운로드" data-time="1:55–2:00" data-sec="마무리">
  <div class="wrap top" style="text-align:center">
   <div class="eyebrow">수료 카드</div>
@@ -723,7 +754,7 @@ footer .sp{flex:1}
  </div>
 </section>
 
-<!-- 30 마무리 + 초기화 -->
+<!-- 31 마무리 + 초기화 -->
 <section class="slide" data-title="마무리 · 초기화 안내" data-time="1:55–2:00" data-sec="마무리">
  <div class="wrap">
   <div class="eyebrow">마무리</div>
@@ -741,18 +772,19 @@ footer .sp{flex:1}
       <span class="status" id="resetStatus"></span>
     </div>
   </div>
-  <p class="small mt" style="text-align:center">수고하셨습니다. 이제 선생님의 웹페이지가 수업을 바꿀 차례예요. 🚀</p>
+  <p class="small mt reveal" style="text-align:center">수고하셨습니다. 이제 선생님의 웹페이지가 수업을 바꿀 차례예요. 🚀</p>
  </div>
 </section>
 
 </main>
 
 <footer>
-  <button class="navbtn light" id="prevBtn" onclick="go(cur-1)">← 이전</button>
+  <button class="navbtn light" id="prevBtn" onclick="prevStep()">← 이전</button>
   <span id="secLabel"></span>
   <span class="sp"></span>
-  <span id="pageNum">1 / 30</span>
-  <button class="navbtn" id="nextBtn" onclick="go(cur+1)">다음 →</button>
+  <span id="stepLabel" aria-live="polite"></span>
+  <span id="pageNum">1 / 31</span>
+  <button class="navbtn" id="nextBtn" onclick="nextStep()">다음 →</button>
 </footer>
 
 <div id="toc" onclick="if(event.target===this)toggleToc(false)">
@@ -774,7 +806,8 @@ footer .sp{flex:1}
 const API="https://yeonsu-poll.chaessam.workers.dev";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const slides=$$(".slide");
-let cur=0, pollTimer=null, wordTimer=null, noteTimer=null, leaderConfettiDone=false;
+let cur=0, pollTimer=null, wordTimer=null, noteTimer=null;
+let autoReveal=false, autoTimer=null;
 
 /* ---------- 공통 ---------- */
 function voterId(){
@@ -817,39 +850,83 @@ function buildToc(){
 }
 function toggleToc(open){ $("#toc").classList.toggle("open",open); if(open) buildToc(); }
 function clearTimers(){ [pollTimer,wordTimer,noteTimer].forEach(t=>t&&clearInterval(t)); pollTimer=wordTimer=noteTimer=null; }
-function go(i){
+/* 단계 등장: .reveal(강조·반전·결과)만 하나씩. 나머지는 처음부터 보임.
+   mode="start" 새 장 진입 시 강조 숨김 / mode="end" 뒤로 돌아올 때 전부 보인 상태 */
+function revealsOf(slide){ return [...slide.querySelectorAll(".reveal")]; }
+function onRevealShown(el){
+  if(el.querySelector("#kinetic")) playKinetic();
+  if(el.querySelector(".count")) playCount();
+  if(el.id==="svgStage") playSvg();
+  if(el.id==="leadersCard") setTimeout(confettiBurst,250);
+}
+function updateStepUI(){
+  const list=revealsOf(slides[cur]);
+  const shown=list.filter(el=>el.classList.contains("shown")).length;
+  $("#stepLabel").textContent=list.length?("✦ "+shown+"/"+list.length):"";
+  $("#nextBtn").textContent=shown<list.length?"등장 →":"다음 →";
+  $("#nextBtn").disabled=cur===slides.length-1&&shown>=list.length;
+  $("#prevBtn").textContent=shown>0?"← 되돌리기":"← 이전";
+  $("#prevBtn").disabled=cur===0&&shown===0;
+}
+function nextStep(){
+  const next=revealsOf(slides[cur]).find(el=>!el.classList.contains("shown"));
+  if(next){
+    next.classList.add("shown"); onRevealShown(next); updateStepUI();
+    next.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }else if(cur<slides.length-1) go(cur+1);
+}
+function prevStep(){
+  const shown=revealsOf(slides[cur]).filter(el=>el.classList.contains("shown"));
+  if(shown.length){ shown[shown.length-1].classList.remove("shown"); updateStepUI(); }
+  else if(cur>0) go(cur-1,"end");
+}
+function toggleAuto(){
+  autoReveal=!autoReveal;
+  const btn=$("#autoBtn");
+  btn.setAttribute("aria-pressed",String(autoReveal));
+  btn.textContent=autoReveal?"⏱ 자동 등장 켜짐":"⏱ 자동 등장 꺼짐";
+  clearInterval(autoTimer); autoTimer=null;
+  if(autoReveal){
+    toast("자동 등장 켜짐: 강조 내용이 1.4초 간격으로 나옵니다. 장 넘김은 직접 하세요.");
+    autoTimer=setInterval(()=>{
+      const next=revealsOf(slides[cur]).find(el=>!el.classList.contains("shown"));
+      if(next) nextStep();
+    },1400);
+  }else toast("자동 등장 꺼짐: 클릭·스페이스로 하나씩 보여 주세요.");
+}
+function go(i,mode){
   cur=Math.max(0,Math.min(slides.length-1,i));
+  $$("video").forEach(v=>{ if(!v.paused) v.pause(); });
   slides.forEach((s,j)=>s.classList.toggle("active",j===cur));
   slides[cur].scrollTop=0;
+  revealsOf(slides[cur]).forEach(el=>el.classList.toggle("shown",mode==="end"));
+  if(mode==="end") revealsOf(slides[cur]).forEach(onRevealShown);
   $("#progress").style.width=((cur+1)/slides.length*100)+"%";
   $("#pageNum").textContent=(cur+1)+" / "+slides.length;
   $("#timeChip").textContent=slides[cur].dataset.time+" · "+slides[cur].dataset.sec;
   $("#secLabel").textContent=slides[cur].dataset.title;
-  $("#prevBtn").disabled=cur===0; $("#nextBtn").disabled=cur===slides.length-1;
+  updateStepUI();
   history.replaceState(null,"","#"+(cur+1));
   clearTimers();
   const title=slides[cur].dataset.title;
   if(title.includes("결과 그래프")){ loadPoll(); pollTimer=setInterval(loadPoll,2500); }
   if(title.includes("워드클라우드")){ loadWords(); wordTimer=setInterval(loadWords,4000); }
-  if(title.includes("키네틱")) playKinetic();
-  if(title.includes("카운트업")) playCount();
-  if(title.includes("SVG")) playSvg();
-  if(title.includes("리더보드")){ loadLeaders(false); if(!leaderConfettiDone){leaderConfettiDone=true; setTimeout(confettiBurst,350);} }
+  if(title.includes("리더보드")) loadLeaders(false);
   if(title.includes("화이트보드")){ loadNotes(); noteTimer=setInterval(loadNotes,5000); }
   if(title.includes("수료 카드")) drawCert();
 }
 document.addEventListener("keydown",e=>{
-  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
-  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+  if(/INPUT|TEXTAREA|SELECT|VIDEO/.test(document.activeElement.tagName)) return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();nextStep();}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prevStep();}
   else if(e.key==="Home") go(0);
   else if(e.key==="End") go(slides.length-1);
   else if(e.key==="Escape") toggleToc(false);
 });
 /* 빈 곳 클릭으로 다음 장 (버튼·입력·카드 등 인터랙티브 요소 제외) */
 $("#deck").addEventListener("click",e=>{
-  if(e.target.closest("button,input,textarea,select,a,.card,.bin,.col,.flip-wrap,.ba,.pool,.prompt,.code,canvas,label")) return;
-  go(cur+1);
+  if(e.target.closest("button,input,textarea,select,a,video,.video-wrap,.card,.bin,.col,.flip-wrap,.ba,.pool,.prompt,.code,canvas,label")) return;
+  nextStep();
 });
 /* 스와이프 */
 let tx=0,ty=0,tTarget=null;
@@ -857,7 +934,7 @@ document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[
 document.addEventListener("touchend",e=>{
   if(tTarget&&tTarget.closest("button,input,textarea,select,.chip-item,.ba,.bin,.col,.note,#tocPanel")) return;
   const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
-  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6) go(cur+(dx<0?1:-1));
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6){ if(dx<0) nextStep(); else prevStep(); }
 },{passive:true});
 
 /* ---------- 실시간 설문 ---------- */
@@ -1054,6 +1131,7 @@ function showQuestion(){
      <h3 class="mt" style="font-size:23px;line-height:1.4">${esc(item.q)}</h3>
      <div class="mt">${item.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i},this)">${i+1}. ${esc(o)}</button>`).join("")}</div>
      <p class="small">현재 점수 ${quizScore}점 · 빠를수록 보너스!</p>`;
+  updateStepUI();
 }
 async function answerQuiz(i,btn){
   const item=QUIZ[quizIdx];
@@ -1067,14 +1145,16 @@ async function answerQuiz(i,btn){
   }else btn.classList.add("wrong");
   const last=quizIdx===QUIZ.length-1;
   $("#quizArea").insertAdjacentHTML("beforeend",
-    `<div class="fun mt">${i===item.answer?`🎉 정답! +${gained}점`:"아쉬워요!"} ${esc(item.why)}</div>
+    `<div class="fun mt reveal">${i===item.answer?`🎉 정답! +${gained}점`:"아쉬워요!"} ${esc(item.why)}</div>
      <button class="btn mt" onclick="${last?"finishQuiz()":"nextQuestion()"}">${last?"결과 전송하고 순위 보기 →":"다음 문제 →"}</button>`);
+  updateStepUI();
 }
 function nextQuestion(){ quizIdx++; showQuestion(); }
 let localLeaders=[];
 async function finishQuiz(){
   $("#quizArea").innerHTML=`<h3 style="font-size:26px">🏁 ${esc(quizNameVal)} 선생님, ${quizScore}점!</h3>
     <p class="small mt">점수를 리더보드로 보내는 중…</p>`;
+  updateStepUI();
   localLeaders.push({name:quizNameVal,score:quizScore});
   try{
     await api("/quiz",{method:"POST",body:JSON.stringify({name:quizNameVal,nickname:quizNameVal,score:quizScore,total:QUIZ.length,voter:voterId()})});
