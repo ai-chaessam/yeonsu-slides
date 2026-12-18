@@ -273,6 +273,20 @@
     .rv{opacity:1}
     .cover h1 .line>span{transform:none}
   }
+
+  /* live poll */
+  .poll-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;max-width:980px}
+  .poll-btn{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line,#e5e5ea);background:#f5f5f7;border-radius:22px;padding:24px 26px;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+  .poll-btn:hover{transform:translateY(-2px)}
+  .poll-btn .fill{position:absolute;inset:0;width:0;background:rgba(0,113,227,.14);transition:width .7s cubic-bezier(.22,1,.36,1)}
+  .poll-btn .row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .poll-btn .name{font-size:clamp(20px,2.6vw,30px);font-weight:750;letter-spacing:-.02em}
+  .poll-btn .pct{font-size:clamp(18px,2.4vw,28px);font-weight:800;color:#0071e3;min-width:76px;text-align:right}
+  .poll-btn .cnt{position:relative;margin-top:8px;color:#6e6e73;font-size:16px}
+  .poll-btn.mine{border-color:#0071e3;box-shadow:0 0 0 2px rgba(0,113,227,.25)}
+  .poll-meta{margin-top:22px;color:#6e6e73;font-size:17px}
+  .poll-meta b{color:#1d1d1f}
+  @media(max-width:720px){.poll-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -713,6 +727,17 @@ addSlide(
   );
 })();
 
+
+/* 실시간 설문 (목차 다음) */
+addSlide(
+  '<div class="inner"><div class="kicker rv" style="--d:0">Ice Breaking · 실시간 설문</div>'
+  + '<h2 class="title rv" style="--d:1;margin-top:20px">AI한테 맡기면<br><span class="hl">제일 속 시원할 업무</span>는?</h2>'
+  + '<p class="lead rv" style="--d:2;margin-top:16px">각자 기기에서 하나만 눌러 주세요. 결과가 실시간으로 모입니다.</p>'
+  + '<div class="poll-grid rv" style="--d:3" id="pollGrid"></div>'
+  + '<div class="poll-meta rv" style="--d:4" id="pollMeta">불러오는 중…</div></div>',
+  "poll", "실시간 설문", "실시간 설문", "#0071e3"
+);
+
 /* 섹션 구분 + 카드 */
 var secStart = {};
 SECTIONS.forEach(function(sec, si){
@@ -889,7 +914,8 @@ document.getElementById("tocClose").addEventListener("click", function(){ toggle
 (function buildToc(){
   var html = '<div class="toc-sec"><h3>시작</h3><div class="toc-list">'
     + '<button type="button" data-goto="0"><b>00</b>표지</button>'
-    + '<button type="button" data-goto="1"><b>—</b>오늘의 여정</button></div></div>';
+    + '<button type="button" data-goto="1"><b>—</b>오늘의 여정</button>'
+    + '<button type="button" data-goto="2"><b>—</b>실시간 설문</button></div></div>';
   SECTIONS.forEach(function(sec, si){
     html += '<div class="toc-sec"><h3>PART '+sec.n+' · '+sec.t+'</h3><div class="toc-list">'
       + '<button type="button" data-goto="'+secStart[si+1]+'"><b>'+sec.n+'</b>'+sec.t+' 소개</button>'
@@ -910,6 +936,40 @@ function toggleFs(){
 }
 document.getElementById("fsBtn").addEventListener("click", toggleFs);
 
+
+
+/* 실시간 설문 로직 */
+(function(){
+  var API="https://yeonsu-poll.chaessam.workers.dev";
+  var CHOICES=["수업자료 만들기","생활기록부","평가","학교업무"];
+  var grid=document.getElementById("pollGrid"), meta=document.getElementById("pollMeta");
+  if(!grid) return;
+  var voter=localStorage.getItem("yeonsu-poll-voter");
+  if(!voter){ voter="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem("yeonsu-poll-voter",voter); }
+  var mine=localStorage.getItem("yeonsu-poll-choice")||"";
+  grid.innerHTML=CHOICES.map(function(c){
+    return '<button type="button" class="poll-btn'+(c===mine?" mine":"")+'" data-choice="'+c+'"><span class="fill"></span><span class="row"><span class="name">'+c+'</span><span class="pct">0%</span></span><div class="cnt">0명</div></button>';
+  }).join("");
+  function render(d){
+    var total=d.total||0;
+    grid.querySelectorAll(".poll-btn").forEach(function(b){
+      var c=b.dataset.choice, n=(d.counts&&d.counts[c])||0, pct=total?Math.round(n/total*100):0;
+      b.querySelector(".fill").style.width=pct+"%";
+      b.querySelector(".pct").textContent=pct+"%";
+      b.querySelector(".cnt").textContent=n+"명";
+      b.classList.toggle("mine", c===mine);
+    });
+    meta.innerHTML="지금까지 <b>"+total+"명</b> 참여"+(mine?" · 내 선택: <b>"+mine+"</b> (다시 눌러 바꿀 수 있어요)":" · 하나를 눌러 주세요");
+  }
+  function refresh(){ fetch(API+"/results",{cache:"no-store"}).then(function(r){return r.json()}).then(render).catch(function(){ meta.textContent="연결을 확인해 주세요."; }); }
+  grid.addEventListener("click",function(e){
+    var b=e.target.closest("[data-choice]"); if(!b) return;
+    mine=b.dataset.choice; localStorage.setItem("yeonsu-poll-choice",mine);
+    fetch(API+"/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice:mine,voter:voter})})
+      .then(function(r){return r.json()}).then(render).catch(refresh);
+  });
+  refresh(); setInterval(refresh,2000);
+})();
 
 go(0,1);
 </script>
