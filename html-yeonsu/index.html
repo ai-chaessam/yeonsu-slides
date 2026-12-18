@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 웹페이지 + HTML 수업자료 만들기 · 2시간 교사 연수</title>
+<meta name="description" content="뮤즈 설치부터 실시간 설문, 모션그래픽, 드래그 게임, 퀴즈, 배포, 수료 카드까지. 눌러보며 배우는 2시간 인터랙티브 연수 교안.">
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--blue:#0066cc;--blue2:#2997ff;--green:#34c759;--orange:#ff9500;--purple:#af52de;--pink:#ff2d55;--line:#e5e5ea;--card:#fff;--radius:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;letter-spacing:-.02em}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+#progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--blue2),var(--purple),var(--pink));width:3.3%;z-index:60;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+header{position:fixed;top:5px;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(245,245,247,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .brand{font-weight:800;font-size:15px;white-space:nowrap}
+header .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#e8f0fe;color:var(--blue);font-weight:700;border-radius:999px;padding:7px 13px;font-size:13.5px;white-space:nowrap}
+.chip.gray{background:#e8e8ed;color:#424245}
+.hbtn{background:#1d1d1f;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.hbtn.light{background:#e8e8ed;color:var(--ink)}
+main{height:100dvh}
+.slide{display:none;height:100dvh;overflow-y:auto;padding:76px 20px 96px;scrollbar-width:thin}
+.slide.active{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{max-width:980px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.wrap.top{justify-content:flex-start}
+.eyebrow{color:var(--blue);font-weight:800;font-size:15px;margin-bottom:10px}
+h1{font-size:clamp(38px,7.5vw,72px);line-height:1.08;letter-spacing:-.045em;margin:0 0 16px}
+h2{font-size:clamp(30px,5.6vw,50px);line-height:1.14;letter-spacing:-.04em;margin:0 0 14px}
+h3{font-size:21px;margin:0 0 8px;letter-spacing:-.03em}
+.lead{font-size:clamp(17px,2.6vw,22px);line-height:1.55;color:#424245;margin:0 0 22px}
+.small{font-size:14.5px;color:var(--sub);line-height:1.6}
+.card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.grid4.keep{grid-template-columns:1fr 1fr}.card{padding:20px}.slide{padding:70px 14px 92px}header .brand{display:none}}
+.icon{font-size:34px;line-height:1;margin-bottom:12px}
+.pill{display:inline-block;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;background:#f0f0f3;color:#424245}
+.pill.b{background:#e8f0fe;color:var(--blue)}.pill.g{background:#e6f7ec;color:#1a7f37}.pill.o{background:#fff2df;color:#b25e00}.pill.p{background:#f6e8fd;color:#7d2ba8}.pill.r{background:#ffe8ec;color:#c81e3a}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{background:#0055aa}.btn:active{transform:scale(.97)}
+.btn.dark{background:#1d1d1f}.btn.light{background:#e8e8ed;color:var(--ink)}.btn.green{background:#1a9e4b}.btn.pink{background:var(--pink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:18px}.mb{margin-bottom:18px}
+ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:11px;font-size:17px;line-height:1.5}
+ul.clean li{display:flex;gap:10px}ul.clean li::before{content:"✓";color:var(--blue);font-weight:900;flex:none}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:12px;font-size:17px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-size:14px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code{background:#1d1d1f;color:#f5f5f7;border-radius:20px;padding:20px 22px;font-size:15.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .t{color:#7dd3fc}.code .a{color:#fbbf24}.code .s{color:#86efac}
+.prompt{background:#fbfbfd;border:1.5px dashed #c7c7cc;border-radius:20px;padding:18px 20px;font-size:16px;line-height:1.65;white-space:pre-wrap}
+.warn{background:#fff8e6;border:1.5px solid #ffd60a;border-radius:20px;padding:16px 20px;font-size:15.5px;line-height:1.6}
+.fun{background:linear-gradient(135deg,#e8f0fe,#f6e8fd);border-radius:20px;padding:16px 20px;font-size:16px;line-height:1.6}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(41,151,255,.18)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(245,245,247,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+footer .sp{flex:1}
+#pageNum{font-weight:800;font-size:15px;color:#424245;min-width:64px;text-align:center}
+#secLabel{font-size:13.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){#secLabel{display:none}}
+.navbtn{background:#1d1d1f;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px}
+.navbtn.light{background:#e8e8ed;color:var(--ink)}
+.navbtn:disabled{opacity:.35}
+/* 목차 */
+#toc{position:fixed;inset:0;z-index:80;background:rgba(29,29,31,.45);display:none}
+#toc.open{display:block}
+#tocPanel{position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);background:#fff;overflow-y:auto;padding:24px;animation:slideIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.toc-item{display:flex;gap:12px;width:100%;text-align:left;background:#f5f5f7;border-radius:16px;padding:13px 16px;margin-bottom:8px;font-size:15.5px;font-weight:650;align-items:center}
+.toc-item:hover{background:#e8f0fe}.toc-item.cur{background:var(--blue);color:#fff}
+.toc-item .n{font-weight:900;color:var(--blue);min-width:26px}.toc-item.cur .n{color:#fff}
+.toc-item .tm{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap}.toc-item.cur .tm{color:#dbeafe}
+/* 설문 */
+.poll-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+.poll-opt{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 14px;font-size:16.5px;font-weight:750;text-align:left;transition:all .15s;line-height:1.35}
+.poll-opt:hover{border-color:var(--blue2);background:#f0f7ff}
+.poll-opt.picked{background:var(--blue);border-color:var(--blue);color:#fff}
+.bar-row{margin:20px 0}.bar-top{display:flex;justify-content:space-between;gap:12px;font-size:18px;font-weight:750;margin-bottom:8px}
+.track{height:32px;background:#ececf0;border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* 워드클라우드 */
+#cloud{min-height:300px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;align-content:center;padding:24px;text-align:center}
+#cloud span{font-weight:900;line-height:1.15;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{opacity:1}}
+/* 모션 */
+.kinetic{font-size:clamp(40px,9vw,84px);font-weight:900;letter-spacing:-.04em;line-height:1.1;text-align:center;padding:34px 10px}
+.kinetic span{display:inline-block}
+.kinetic.play span{animation:bounce .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bounce{0%{transform:translateY(46px) scale(.6);opacity:0}60%{transform:translateY(-10px) scale(1.08);opacity:1}100%{transform:none;opacity:1}}
+.big-num{font-size:clamp(52px,10vw,92px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.flip-wrap{perspective:900px;height:190px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;font-size:19px;font-weight:750;line-height:1.45}
+.flip-front{background:linear-gradient(135deg,#2997ff,#0066cc);color:#fff}
+.flip-back{background:#fff;border:2px solid var(--line);transform:rotateY(180deg)}
+.svg-stage{background:#fbfbfd;border-radius:24px;padding:18px}
+.draw-path{stroke-dasharray:100;stroke-dashoffset:100}
+.playing .draw-path{animation:draw 2.6s ease forwards}
+.playing .draw-path.d2{animation-delay:.5s}.playing .draw-path.d3{animation-delay:1.1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ba{position:relative;height:300px;border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.ba-layer{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ba-before{background:#d9d9de;color:#55555a}
+.ba-after{background:linear-gradient(135deg,#e8f0fe,#e6f7ec);clip-path:inset(0 0 0 50%)}
+.ba input[type=range]{position:absolute;left:16px;right:16px;bottom:16px;width:calc(100% - 32px);accent-color:var(--blue);height:34px;z-index:3}
+.ba-tag{position:absolute;top:14px;z-index:2;background:rgba(29,29,31,.75);color:#fff;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800}
+/* 드래그 게임 */
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:58px;background:#fbfbfd;border:1.5px dashed #c7c7cc;border-radius:20px;padding:14px}
+.chip-item{background:#fff;border:2px solid var(--line);border-radius:999px;padding:11px 18px;font-size:17px;font-weight:750;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:2}
+.chip-item.selected{border-color:var(--blue);background:#e8f0fe;box-shadow:0 0 0 4px rgba(41,151,255,.2)}
+.chip-item.done{background:#e6f7ec;border-color:var(--green);color:#1a7f37}
+.chip-item.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bin{border-radius:24px;padding:18px;min-height:170px;border:2.5px solid transparent;transition:all .15s;cursor:pointer}
+.bin h3{font-size:22px}
+.bin .bin-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bin.animal{background:#fff2df}.bin.plant{background:#e6f7ec}.bin.thing{background:#e8f0fe}
+.bin.hot{border-color:var(--blue);transform:scale(1.02)}
+/* 퀴즈 */
+.quiz-opt{display:block;width:100%;text-align:left;background:#f5f5f7;border:2px solid transparent;border-radius:18px;padding:16px 18px;font-size:17.5px;font-weight:700;margin-bottom:10px;transition:all .15s}
+.quiz-opt:hover{background:#e8f0fe}
+.quiz-opt.right{background:#e6f7ec;border-color:var(--green)}
+.quiz-opt.wrong{background:#ffe8ec;border-color:var(--pink)}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.leader{display:flex;align-items:center;gap:14px;background:#f5f5f7;border-radius:18px;padding:14px 18px;margin-bottom:10px;font-size:17px;font-weight:700}
+.leader .rank{font-size:22px;min-width:40px;text-align:center}
+.leader .score{margin-left:auto;color:var(--blue);font-weight:900}
+/* 룰렛 */
+.wheel-box{position:relative;width:min(340px,82vw);margin:0 auto}
+.wheel-box::before{content:"▼";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px;color:var(--pink);z-index:3;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+#wheel{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 14px 40px rgba(0,0,0,.16);transition:transform 4.2s cubic-bezier(.12,.8,.08,1)}
+/* 메모 보드 */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+.col{border-radius:24px;padding:16px;min-height:230px;cursor:pointer}
+.col h3{font-size:18px}
+.col.c1{background:#fff8e6}.col.c2{background:#e8f0fe}.col.c3{background:#f6e8fd}
+.note{background:#fff;border-radius:14px;padding:11px 14px;font-size:15.5px;line-height:1.45;margin-top:10px;box-shadow:0 3px 10px rgba(0,0,0,.07);cursor:pointer;word-break:break-word}
+.note.selected{outline:3px solid var(--blue)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#1d1d1f;color:#fff;border-radius:999px;padding:13px 22px;font-weight:750;font-size:15px;z-index:95;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.cert-canvas{width:100%;max-width:640px;border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.14);display:block;margin:0 auto}
+.cover-grad{background:linear-gradient(120deg,#0066cc,#af52de 55%,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.time-table td:first-child{font-weight:850;white-space:nowrap;color:var(--blue)}
+.status{font-size:13.5px;color:var(--sub);font-weight:650}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <span class="brand">나만의 웹페이지 + HTML 수업자료</span>
+  <span class="chip" id="timeChip">0:00–0:08 · 도입</span>
+  <span class="sp"></span>
+  <button class="hbtn light" onclick="toggleToc(true)">☰ 목차</button>
+</header>
+
+<main id="deck">
+
+<!-- 1 표지 -->
+<section class="slide" data-title="표지 · 오늘의 문 열기" data-time="0:00–0:08" data-sec="도입">
+ <div class="wrap" style="text-align:center;align-items:center">
+  <span class="pill b">2시간 교사 연수 · 눌러보며 배우는 교안</span>
+  <h1 class="mt">나만의 웹페이지<br><span class="cover-grad">+ HTML 수업자료</span><br>만들기</h1>
+  <p class="lead">PPT를 “보는” 연수는 끝. 오늘은 다 같이 눌러서<br>화면이 바뀌는 자료를 직접 만들어 봅니다.</p>
+  <div class="row" style="justify-content:center">
+    <span class="chip gray">강사 · 채GPT쌤 (오늘만 쓰는 별명입니다)</span>
+    <span class="chip gray">준비물 · 폰 또는 노트북</span>
+    <span class="chip gray">결과물 · 내 링크 1개</span>
+  </div>
+  <p class="small mt">방향키 · 스페이스 · 클릭 · 스와이프로 넘기세요. 오른쪽 위 목차에서 바로 이동할 수도 있어요.</p>
+ </div>
+</section>
+
+<!-- 2 목차 -->
+<section class="slide" data-title="목차 · 오늘의 여정" data-time="0:00–0:08" data-sec="도입">
+ <div class="wrap">
+  <div class="eyebrow">목차</div>
+  <h2>오늘의 여정은<br>딱 네 번의 “와!” 입니다</h2>
+  <div class="grid2 mt">
+    <div class="card"><div class="icon">🛠️</div><h3>1. 뮤즈 설치 실습</h3><p class="small">AI 비서를 내 기기에 앉히고 첫 명령을 내려 봅니다.</p></div>
+    <div class="card"><div class="icon">🙋</div><h3>2. 다 같이 참여하기</h3><p class="small">실시간 설문 · 워드클라우드 · 퀴즈 · 룰렛 · 메모 보드.</p></div>
+    <div class="card"><div class="icon">✨</div><h3>3. 모션그래픽 맛보기</h3><p class="small">글자가 튀고, 숫자가 차오르고, 카드가 뒤집히는 수업자료.</p></div>
+    <div class="card"><div class="icon">🚀</div><h3>4. 내 웹페이지 배포</h3><p class="small">만들고, 다듬고, 링크로 공유하고, 수료 카드까지.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 2시간 지도 -->
+<section class="slide" data-title="2시간 지도 · 120분 흐름" data-time="0:00–0:08" data-sec="도입">
+ <div class="wrap top">
+  <div class="eyebrow">2시간 지도</div>
+  <h2>120분, 이렇게 흘러갑니다</h2>
+  <div class="card">
+   <table class="time-table">
+    <tr><th>시간</th><th>구간</th><th>하는 일</th></tr>
+    <tr><td>0:00–0:08</td><td>도입</td><td>표지 · 목차 · 약속</td></tr>
+    <tr><td>0:08–0:20</td><td>뮤즈 설치</td><td>설치하고 첫 프롬프트 실습</td></tr>
+    <tr><td>0:20–0:30</td><td>실시간 참여</td><td>설문 → 결과 그래프 · 워드클라우드</td></tr>
+    <tr><td>0:30–0:48</td><td>모션그래픽 5종</td><td>키네틱 타이포부터 전후 슬라이더까지</td></tr>
+    <tr><td>0:48–1:02</td><td>HTML 기초 + 프롬프트</td><td>구조 비유와 잘 시키는 법</td></tr>
+    <tr><td>1:02–1:20</td><td>교실 참여 기능</td><td>드래그 게임 · 퀴즈 · 룰렛 · 메모 보드</td></tr>
+    <tr><td>1:20–1:45</td><td>내 웹페이지 실습</td><td>주제 정하기 → 만들기 → 다듬기</td></tr>
+    <tr><td>1:45–1:55</td><td>배포</td><td>GitHub Pages · Cloudflare로 링크 공유</td></tr>
+    <tr><td>1:55–2:00</td><td>마무리</td><td>수료 카드 · 초기화 안내</td></tr>
+   </table>
+  </div>
+  <p class="small mt">각 슬라이드 위쪽에 지금 구간과 시간이 표시됩니다. 길을 잃으면 목차를 여세요.</p>
+ </div>
+</section>
+
+<!-- 4 약속/개인정보 -->
+<section class="slide" data-title="오늘의 약속 · 개인정보 주의" data-time="0:00–0:08" data-sec="도입">
+ <div class="wrap">
+  <div class="eyebrow">시작 전에</div>
+  <h2>오늘의 약속 세 가지</h2>
+  <div class="grid3 mt">
+    <div class="card"><div class="icon">👆</div><h3>일단 눌러보기</h3><p class="small">설명을 듣기 전에 먼저 눌러 보세요. 망가지는 버튼은 없습니다. (초기화 버튼만 조심!)</p></div>
+    <div class="card"><div class="icon">🐣</div><h3>초보 기준으로</h3><p class="small">코드를 외우지 않습니다. AI에게 잘 시키는 법만 익히면 됩니다.</p></div>
+    <div class="card"><div class="icon">🔒</div><h3>개인정보는 빼고</h3><p class="small">학생 실명 · 성적 · 얼굴 사진 · 연락처는 입력하지 마세요. 닉네임과 가상의 예시로 충분합니다.</p></div>
+  </div>
+  <div class="warn mt">⚠️ <b>개인정보 주의:</b> 오늘 쓰는 설문 · 퀴즈 · 메모는 연수 참여용입니다. 실제 수업에 쓸 때도 학생 개인정보를 수집하지 않는 방식으로 설계하세요. 이름이 필요하면 별명이나 번호를 쓰면 됩니다.</div>
+ </div>
+</section>
+
+<!-- 5 뮤즈 설치 1 -->
+<section class="slide" data-title="뮤즈 설치 ① 가입과 설치" data-time="0:08–0:20" data-sec="뮤즈 설치 실습">
+ <div class="wrap">
+  <div class="eyebrow">뮤즈 설치 실습 ①</div>
+  <h2>AI 비서, 자리에 앉히기</h2>
+  <p class="lead">뮤즈는 말로 시키면 파일도 만들고, 자료도 정리해 주는 개인 에이전트예요. 설치는 3단계면 끝납니다.</p>
+  <div class="grid3">
+    <div class="card"><span class="pill b">STEP 1</span><h3 class="mt">가입하기</h3><p class="small">강사가 안내하는 링크·초대 코드로 가입합니다. 비밀번호는 본인만 아는 것으로 설정하세요.</p></div>
+    <div class="card"><span class="pill b">STEP 2</span><h3 class="mt">앱 설치 / 로그인</h3><p class="small">폰 앱 또는 PC에서 로그인합니다. 연수 중에는 폰과 노트북 중 편한 쪽을 쓰세요.</p></div>
+    <div class="card"><span class="pill b">STEP 3</span><h3 class="mt">인사 건네기</h3><p class="small">첫 메시지를 보내면 준비 완료. 다음 장에서 바로 시켜 봅니다.</p></div>
+  </div>
+  <div class="fun mt">💡 막히면 손을 들어 주세요. 설치에서 막히는 건 실력이 아니라 순서 문제인 경우가 대부분이에요.</div>
+ </div>
+</section>
+
+<!-- 6 뮤즈 설치 2 -->
+<section class="slide" data-title="뮤즈 설치 ② 첫 프롬프트 실습" data-time="0:08–0:20" data-sec="뮤즈 설치 실습">
+ <div class="wrap">
+  <div class="eyebrow">뮤즈 설치 실습 ②</div>
+  <h2>첫 명령, 복사해서 보내 보세요</h2>
+  <div class="grid2">
+    <div>
+      <div class="prompt" id="p-first">나는 초등학교 선생님이야. 오늘 연수에서 나만의 웹페이지와 HTML 수업자료를 만들 거야. 내가 만들면 좋을 수업자료 아이디어 3개를, 학년과 과목을 물어본 뒤 추천해줘.</div>
+      <div class="row mt"><button class="btn" onclick="copyText('p-first',this)">📋 프롬프트 복사</button></div>
+    </div>
+    <div class="card">
+      <h3>설치 완료 체크리스트</h3>
+      <ul class="clean mt">
+        <li>로그인해서 대화 화면이 보인다</li>
+        <li>위 프롬프트를 보내고 답을 받았다</li>
+        <li>학년 · 과목을 답해 아이디어 3개를 받았다</li>
+        <li>마음에 드는 아이디어 하나에 별표(마음속) 쳤다</li>
+      </ul>
+      <p class="small mt">이 아이디어가 오늘 실습의 씨앗이 됩니다. 버리지 마세요!</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 설문 선택 -->
+<section class="slide" data-title="실시간 설문 · 선택하기" data-time="0:20–0:30" data-sec="실시간 참여">
+ <div class="wrap">
+  <div class="eyebrow">실시간 설문</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">AI, 어디에 제일 써먹고 싶으세요?</h2>
+  <p class="lead" style="font-size:18px">폰으로 이 화면을 열고 하나만 눌러 주세요. 결과는 다음 장에서 같이 봅니다.</p>
+  <div class="poll-grid" id="pollOpts"></div>
+  <p class="status mt" id="pollStatus">선택하면 바로 집계됩니다. 마음을 바꾸면 다시 눌러도 돼요.</p>
+  <div class="fun mt">🎯 교실 활용: 수업 도입에서 “오늘 뭐가 제일 궁금해?”를 묻고, 결과에 따라 설명 순서를 바꾸면 아이들 눈이 달라집니다.</div>
+ </div>
+</section>
+
+<!-- 8 설문 결과 -->
+<section class="slide" data-title="실시간 설문 · 결과 그래프" data-time="0:20–0:30" data-sec="실시간 참여">
+ <div class="wrap">
+  <div class="eyebrow">실시간 설문 결과</div>
+  <h2>우리 선생님들의 선택</h2>
+  <p class="status" id="pollTotal">응답을 불러오는 중…</p>
+  <div class="card mt"><div id="pollChart"></div></div>
+  <div class="row mt">
+    <button class="btn light" onclick="loadPoll()">↻ 새로고침</button>
+    <span class="small">이 장에 머무는 동안 2.5초마다 자동으로 갱신됩니다. 늦게 누른 분의 표도 막대가 자라며 반영돼요.</span>
+  </div>
+ </div>
+</section>
+
+<!-- 9 워드클라우드 -->
+<section class="slide" data-title="워드클라우드 · AI 하면 떠오르는 단어" data-time="0:20–0:30" data-sec="실시간 참여">
+ <div class="wrap top">
+  <div class="eyebrow">워드클라우드</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">“AI” 하면 떠오르는 단어, 하나만!</h2>
+  <div class="row" style="flex-wrap:nowrap;max-width:640px">
+    <input type="text" id="wordInput" maxlength="12" placeholder="예: 신기함, 걱정, 시간절약…" autocomplete="off">
+    <button class="btn" style="flex:none" onclick="sendWord()">보내기</button>
+  </div>
+  <p class="status mt" id="wordStatus">많이 나온 단어일수록 크게 보입니다.</p>
+  <div class="card mt" style="padding:8px"><div id="cloud"><span style="font-size:20px;color:#6e6e73">아직 단어가 없어요. 첫 단어를 던져 보세요!</span></div></div>
+  <div class="row mt"><button class="btn light" onclick="loadWords()">↻ 구름 새로고침</button>
+  <span class="small">교실 활용: 단원 도입에서 핵심 개념어를 모으거나, 수업 마무리 한 단어 소감으로 쓰기 좋아요.</span></div>
+ </div>
+</section>
+
+<!-- 10 모션 1 키네틱 타이포 -->
+<section class="slide" data-title="모션그래픽 ① 키네틱 타이포" data-time="0:30–0:48" data-sec="모션그래픽 5종">
+ <div class="wrap top">
+  <div class="eyebrow">모션그래픽 ① / 5</div>
+  <h2>키네틱 타이포</h2>
+  <p class="lead" style="font-size:18px">글자가 한 자씩 튀어 오르며 제목이 “등장”합니다. 발표 첫 장, 단원 도입, 후킹 문구에 강력해요.</p>
+  <div class="card"><div class="kinetic" id="kinetic">오늘은 내가 만든다!</div>
+  <div class="row" style="justify-content:center"><button class="btn" onclick="playKinetic()">▶ 다시 재생</button></div></div>
+  <div class="grid2 mt">
+    <div class="fun">🏫 <b>교실 예시:</b> “분수의 비밀” 같은 단원 제목, 받아쓰기 정답 공개, 학급 구호 등장 장면.</div>
+    <div>
+      <div class="prompt" id="p-kinetic">HTML 한 파일로 키네틱 타이포 슬라이드를 만들어줘. 제목 "분수의 비밀"이 한 글자씩 튀어 오르며 나타나고, 다시 재생 버튼이 있게 해줘. 밝은 배경에 큰 글씨, 모바일에서도 한 화면에 맞게 해줘.</div>
+      <button class="btn dark mt" onclick="copyText('p-kinetic',this)">📋 뮤즈 프롬프트 복사</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 모션 2 카운트업 -->
+<section class="slide" data-title="모션그래픽 ② 숫자 카운트업 + 그래프" data-time="0:30–0:48" data-sec="모션그래픽 5종">
+ <div class="wrap top">
+  <div class="eyebrow">모션그래픽 ② / 5</div>
+  <h2>숫자 카운트업 + 그래프</h2>
+  <p class="lead" style="font-size:18px">숫자가 0에서 차오르고 막대가 함께 자라면, 통계가 “이야기”가 됩니다.</p>
+  <div class="card">
+    <div class="grid3" style="text-align:center">
+      <div><div class="big-num count" data-target="98" data-suffix="%">0%</div><p class="small">수업 참여도</p></div>
+      <div><div class="big-num count" data-target="1240" data-suffix="회">0회</div><p class="small">게임 플레이</p></div>
+      <div><div class="big-num count" data-target="30" data-suffix="분">0분</div><p class="small">아낀 준비 시간</p></div>
+    </div>
+    <div class="mt">
+      <div class="bar-row"><div class="bar-top"><span>자료 준비</span><span>80%</span></div><div class="track"><div class="fill gfill" data-w="80" style="background:#34c759"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>채점 · 정리</span><span>55%</span></div><div class="track"><div class="fill gfill" data-w="55" style="background:#ff9500"></div></div></div>
+    </div>
+    <div class="row"><button class="btn" onclick="playCount()">▶ 다시 재생</button></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="fun">🏫 <b>교실 예시:</b> 학급 독서량, 분리수거 실천율, 수학 단원 성취도 변화를 보여줄 때.</div>
+    <div>
+      <div class="prompt" id="p-count">HTML 한 파일로 숫자 카운트업 슬라이드를 만들어줘. 큰 숫자 3개가 0부터 목표값까지 올라가고, 아래 막대그래프 2개가 함께 차오르게 해줘. 다시 재생 버튼 포함, 밝은 Apple 스타일로.</div>
+      <button class="btn dark mt" onclick="copyText('p-count',this)">📋 뮤즈 프롬프트 복사</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 모션 3 카드 뒤집기 -->
+<section class="slide" data-title="모션그래픽 ③ 카드 뒤집기" data-time="0:30–0:48" data-sec="모션그래픽 5종">
+ <div class="wrap top">
+  <div class="eyebrow">모션그래픽 ③ / 5</div>
+  <h2>카드 뒤집기</h2>
+  <p class="lead" style="font-size:18px">질문을 보고 생각한 뒤, 카드를 눌러 답을 확인합니다. “궁금해서 눌러보는” 힘이 있어요. 직접 눌러 보세요!</p>
+  <div class="grid3">
+    <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+      <div class="flip-face flip-front"><span>❓</span>HTML은 무엇의 약자일까요?<span class="small" style="color:#dbeafe">눌러서 확인</span></div>
+      <div class="flip-face flip-back">HyperText<br>Markup Language<br><span class="small">웹페이지의 뼈대를 만드는 언어</span></div>
+    </div></div>
+    <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+      <div class="flip-face flip-front" style="background:linear-gradient(135deg,#af52de,#7d2ba8)"><span>❓</span>버튼을 눌렀을 때 움직이게 하는 건?<span class="small" style="color:#f3e2fd">눌러서 확인</span></div>
+      <div class="flip-face flip-back">JavaScript<br><span class="small">웹페이지의 “움직임” 담당</span></div>
+    </div></div>
+    <div class="flip-wrap" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+      <div class="flip-face flip-front" style="background:linear-gradient(135deg,#ff9500,#ff2d55)"><span>❓</span>색과 글꼴을 꾸미는 건?<span class="small" style="color:#ffe9d6">눌러서 확인</span></div>
+      <div class="flip-face flip-back">CSS<br><span class="small">웹페이지의 “옷과 인테리어” 담당</span></div>
+    </div></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="fun">🏫 <b>교실 예시:</b> 영어 단어 카드, 사회 용어 퀴즈, 과학 개념 확인, 속담 앞부분 맞히기.</div>
+    <div>
+      <div class="prompt" id="p-flip">HTML 한 파일로 카드 뒤집기 퀴즈를 만들어줘. 카드 6장, 앞면은 영어 단어, 뒷면은 뜻과 예문. 누르면 3D로 뒤집히고, 모바일 터치도 되게 해줘. 단어는 초등 5학년 수준으로 골라줘.</div>
+      <button class="btn dark mt" onclick="copyText('p-flip',this)">📋 뮤즈 프롬프트 복사</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 모션 4 SVG 선그리기 -->
+<section class="slide" data-title="모션그래픽 ④ SVG 선 그리기" data-time="0:30–0:48" data-sec="모션그래픽 5종">
+ <div class="wrap top">
+  <div class="eyebrow">모션그래픽 ④ / 5</div>
+  <h2>SVG 선 그리기</h2>
+  <p class="lead" style="font-size:18px">선이 스르륵 그려지며 그림이 완성됩니다. 경로, 도형, 글자 획순을 보여주기 딱 좋아요.</p>
+  <div class="card svg-stage" id="svgStage">
+    <svg viewBox="0 0 640 260" style="width:100%;height:auto;display:block" role="img" aria-label="산과 해, 탐험 경로가 선으로 그려지는 예시">
+      <circle class="draw-path d3" pathLength="100" cx="540" cy="62" r="34" fill="none" stroke="#ff9500" stroke-width="7" stroke-linecap="round"/>
+      <path class="draw-path" pathLength="100" d="M30 225 L185 85 L275 170 L385 60 L520 225" fill="none" stroke="#0066cc" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="draw-path d2" pathLength="100" d="M30 238 C150 205 230 245 340 222 C450 200 530 240 615 218" fill="none" stroke="#34c759" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
+      <path class="draw-path d3" pathLength="100" d="M70 52 l14 14 l26 -30" fill="none" stroke="#ff2d55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="row"><button class="btn" onclick="playSvg()">▶ 선 다시 그리기</button><span class="small">산맥 → 탐험 경로 → 해와 체크 순서로 그려집니다.</span></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="fun">🏫 <b>교실 예시:</b> 지도에서 이동 경로 그리기, 도형 작도 순서, 한자·알파벳 획순, 그래프 축 그리기.</div>
+    <div>
+      <div class="prompt" id="p-svg">HTML 한 파일로 SVG 선 그리기 애니메이션을 만들어줘. 우리나라 지도 위 탐험 경로가 선으로 스르륵 그려지고, 도착 지점에 별이 나타나는 장면으로 해줘. 다시 재생 버튼 포함.</div>
+      <button class="btn dark mt" onclick="copyText('p-svg',this)">📋 뮤즈 프롬프트 복사</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 모션 5 전후 슬라이더 -->
+<section class="slide" data-title="모션그래픽 ⑤ 전후 비교 슬라이더" data-time="0:30–0:48" data-sec="모션그래픽 5종">
+ <div class="wrap top">
+  <div class="eyebrow">모션그래픽 ⑤ / 5</div>
+  <h2>전후 비교 슬라이더</h2>
+  <p class="lead" style="font-size:18px">아래 슬라이더를 밀어 보세요. “전”과 “후”를 손으로 비교하면 변화가 몸으로 느껴집니다.</p>
+  <div class="ba" id="baBox">
+    <span class="ba-tag" style="left:14px">전 · 밋밋한 자료</span>
+    <span class="ba-tag" style="right:14px;background:#0066cc">후 · 눌러보는 자료</span>
+    <div class="ba-layer ba-before">
+      <div style="font-size:24px;font-weight:800">수업자료 제목 없음</div>
+      <div>글자가 빼곡하고, 버튼은 작고,<br>어디를 봐야 할지 모르겠어요…</div>
+      <div class="small">읽기만 하는 자료</div>
+    </div>
+    <div class="ba-layer ba-after" id="baAfter">
+      <div style="font-size:28px;font-weight:900">✨ 오늘의 탐험 시작!</div>
+      <div style="font-size:18px">큰 제목, 또렷한 버튼, 눌러보는 재미까지.</div>
+      <div><span class="pill b">참여하기</span> <span class="pill g">바로 확인</span></div>
+    </div>
+    <input type="range" id="baRange" min="0" max="100" value="50" aria-label="전후 비교 슬라이더">
+  </div>
+  <div class="grid2 mt">
+    <div class="fun">🏫 <b>교실 예시:</b> 글 고쳐쓰기 전후, 계절 변화, 실험 전후, 미술 작품 수정 과정 비교.</div>
+    <div>
+      <div class="prompt" id="p-ba">HTML 한 파일로 전후 비교 슬라이더를 만들어줘. 왼쪽은 고치기 전 글, 오른쪽은 고친 후 글을 넣고, 슬라이더를 밀면 경계가 움직이며 비교되게 해줘. 모바일 터치 지원, 밝은 디자인으로.</div>
+      <button class="btn dark mt" onclick="copyText('p-ba',this)">📋 뮤즈 프롬프트 복사</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 HTML 기초 비유 -->
+<section class="slide" data-title="HTML 기초 ① 집 짓기 비유" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
+ <div class="wrap">
+  <div class="eyebrow">HTML 기초 ①</div>
+  <h2>웹페이지는 “집”입니다</h2>
+  <div class="grid3 mt">
+    <div class="card"><div class="icon">🏗️</div><span class="pill b">HTML</span><h3 class="mt">뼈대와 방 구조</h3><p class="small">제목은 여기, 버튼은 저기. 무엇이 어디에 있는지를 정합니다.</p></div>
+    <div class="card"><div class="icon">🎨</div><span class="pill p">CSS</span><h3 class="mt">인테리어</h3><p class="small">벽지 색, 가구 배치, 글자 크기. 어떻게 보일지를 정합니다.</p></div>
+    <div class="card"><div class="icon">💡</div><span class="pill o">JavaScript</span><h3 class="mt">전기 · 수도 · 초인종</h3><p class="small">버튼을 누르면 불이 켜지듯, 눌렀을 때 무슨 일이 일어날지를 정합니다.</p></div>
+  </div>
+  <div class="fun mt">🏠 오늘 만드는 파일 하나(index.html) 안에 뼈대 · 인테리어 · 전기까지 다 들어갑니다. 그래서 “단일 파일”이라고 불러요. 복사해서 보내기도 쉽죠.</div>
+ </div>
+</section>
+
+<!-- 16 HTML 기초 태그 -->
+<section class="slide" data-title="HTML 기초 ② 태그 맛보기" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
+ <div class="wrap">
+  <div class="eyebrow">HTML 기초 ②</div>
+  <h2>코드는 읽을 수 있으면 충분해요</h2>
+  <div class="grid2">
+    <div class="code"><span class="t">&lt;h1&gt;</span>우리 반 탐험대<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>오늘의 미션을 확인하세요.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;button&gt;</span>미션 시작<span class="t">&lt;/button&gt;</span></div>
+    <div class="card">
+      <ul class="clean">
+        <li><span><b>&lt;h1&gt;</b> = 가장 큰 제목</span></li>
+        <li><span><b>&lt;p&gt;</b> = 문단 글</span></li>
+        <li><span><b>&lt;button&gt;</b> = 누르는 버튼</span></li>
+        <li><span>여는 태그와 닫는 태그가 한 쌍</span></li>
+      </ul>
+      <p class="small mt">외울 필요 없습니다. “제목을 더 크게”, “버튼을 파랗게”처럼 말로 시키고, 결과만 확인하면 돼요. 코드를 읽을 수 있으면 고칠 곳을 콕 집어 말할 수 있어 훨씬 빨라집니다.</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 17 프롬프트 작성법 -->
+<section class="slide" data-title="프롬프트 작성법 · 다섯 재료" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
+ <div class="wrap top">
+  <div class="eyebrow">프롬프트 작성법</div>
+  <h2>잘 시키는 프롬프트, 재료는 다섯</h2>
+  <div class="grid4 keep mt">
+    <div class="card"><span class="pill b">1 역할</span><h3 class="mt">누구로서</h3><p class="small">“초등 교사이자 웹 디자이너로서”</p></div>
+    <div class="card"><span class="pill g">2 대상</span><h3 class="mt">누구를 위해</h3><p class="small">“초등 4학년, 태블릿 사용”</p></div>
+    <div class="card"><span class="pill o">3 목표</span><h3 class="mt">무엇을</h3><p class="small">“동물·식물 분류 게임”</p></div>
+    <div class="card"><span class="pill p">4 조건</span><h3 class="mt">어떻게</h3><p class="small">“큰 글씨, 터치 지원, 한 화면”</p></div>
+  </div>
+  <div class="card mt"><span class="pill r">5 형식</span><h3 class="mt">어떤 모양으로 받을지</h3>
+  <p class="small">“HTML 단일 파일 하나로 만들어줘. 개인정보 입력 칸은 넣지 마.” — 형식을 정해 주면 결과물이 바로 쓸 수 있는 모양으로 옵니다.</p></div>
+  <div class="fun mt">🍳 요리 주문과 같아요. “맛있는 거”보다 “초등학생이 먹을, 맵지 않은, 10분 안에 나오는 김밥”이 훨씬 정확하죠.</div>
+ </div>
+</section>
+
+<!-- 18 프롬프트 예시 -->
+<section class="slide" data-title="프롬프트 예시 · 아쉬운 vs 좋은" data-time="0:48–1:02" data-sec="HTML 기초 + 프롬프트">
+ <div class="wrap top">
+  <div class="eyebrow">프롬프트 예시</div>
+  <h2>같은 부탁, 다른 결과</h2>
+  <div class="grid2">
+    <div class="card" style="background:#fff5f5"><span class="pill r">아쉬운 프롬프트</span>
+      <p class="mt" style="font-size:18px;line-height:1.6">“분류 게임 만들어줘.”</p>
+      <p class="small">학년? 과목? 기기? 아무것도 몰라서 AI가 알아서 추측합니다. 결과는 대개 “어딘가 아쉬운” 모양.</p></div>
+    <div class="card" style="background:#f2fbf5"><span class="pill g">좋은 프롬프트</span>
+      <div class="prompt mt" id="p-good">초등 3학년 과학 수업용 HTML 단일 파일 분류 게임을 만들어줘. 동물·식물·물건 카드 9장을 드래그(터치 포함)해서 알맞은 칸에 넣고, 맞으면 칭찬 문구와 점수가 올라가게 해줘. 큰 글씨, 밝은 색, 모바일 한 화면에 맞추고 개인정보 입력은 넣지 마.</div>
+      <button class="btn green mt" onclick="copyText('p-good',this)">📋 복사해서 써보기</button></div>
+  </div>
+  <p class="small mt">다음 장의 게임이 바로 이 프롬프트로 만들 수 있는 결과물입니다. 직접 해 보세요!</p>
+ </div>
+</section>
+
+<!-- 19 드래그 분류 게임 -->
+<section class="slide" data-title="드래그 분류 게임 · 동물 식물 물건" data-time="1:02–1:20" data-sec="교실 참여 기능">
+ <div class="wrap top">
+  <div class="eyebrow">교실 참여 기능 · 드래그 분류 게임</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">카드를 끌어다 알맞은 칸에!</h2>
+  <p class="lead" style="font-size:17px">끌어서 놓거나, 카드를 한 번 누른 뒤 칸을 눌러도 됩니다. 터치도 돼요.</p>
+  <div class="pool" id="pool"></div>
+  <div class="grid3 mt">
+    <div class="bin animal" data-cat="동물"><h3>🐶 동물</h3><div class="bin-items"></div></div>
+    <div class="bin plant" data-cat="식물"><h3>🌱 식물</h3><div class="bin-items"></div></div>
+    <div class="bin thing" data-cat="물건"><h3>🎒 물건</h3><div class="bin-items"></div></div>
+  </div>
+  <div class="row mt">
+    <span class="pill b" id="gameScore">점수 0 / 9</span>
+    <button class="btn light" onclick="resetGame()">↻ 다시 섞기</button>
+    <span class="small" id="gameMsg">교실 활용: 과학 분류, 국어 품사, 사회 지역 구분까지 카드만 바꾸면 됩니다.</span>
+  </div>
+ </div>
+</section>
+
+<!-- 20 실시간 퀴즈 -->
+<section class="slide" data-title="실시간 퀴즈 · 3문항 도전" data-time="1:02–1:20" data-sec="교실 참여 기능">
+ <div class="wrap top">
+  <div class="eyebrow">실시간 퀴즈</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">3문항, 빠르게 맞힐수록 고득점!</h2>
+  <div class="card">
+    <div class="row" style="flex-wrap:nowrap;max-width:520px">
+      <input type="text" id="quizName" maxlength="10" placeholder="별명을 입력하세요 (실명 금지!)" autocomplete="off">
+      <button class="btn" style="flex:none" id="quizStartBtn" onclick="startQuiz()">시작</button>
+    </div>
+    <div id="quizArea" class="mt">
+      <p class="small">별명을 넣고 시작을 누르면 문제가 나옵니다. 정답 100점 + 빠를수록 보너스 최대 50점. 끝나면 점수가 리더보드로 전송돼요.</p>
+    </div>
+  </div>
+  <div class="fun mt">🏫 교실 활용: 단원 마무리 3문항, 안전 교육 확인, 맞춤법 대결. 별명을 쓰면 개인정보 걱정 없이 신나게 할 수 있어요.</div>
+ </div>
+</section>
+
+<!-- 21 리더보드 -->
+<section class="slide" data-title="퀴즈 리더보드 · 순위 발표" data-time="1:02–1:20" data-sec="교실 참여 기능">
+ <div class="wrap top">
+  <div class="eyebrow">퀴즈 리더보드</div>
+  <h2>🏆 오늘의 순위</h2>
+  <p class="status" id="leaderStatus">순위를 불러오는 중…</p>
+  <div class="card mt"><div id="leaders"><p class="small">아직 기록이 없어요. 앞 장에서 퀴즈를 마치고 돌아오세요!</p></div></div>
+  <div class="row mt">
+    <button class="btn light" onclick="loadLeaders(true)">↻ 순위 새로고침</button>
+    <button class="btn pink" onclick="confettiBurst()">🎉 컨페티 한 번 더</button>
+  </div>
+ </div>
+</section>
+
+<!-- 22 룰렛 -->
+<section class="slide" data-title="룰렛 · 발표자 뽑기" data-time="1:02–1:20" data-sec="교실 참여 기능">
+ <div class="wrap top">
+  <div class="eyebrow">룰렛 · 발표자 뽑기</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">오늘의 발표자는 누구?</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>이름 입력</h3>
+      <p class="small mb">쉼표나 줄바꿈으로 나눠 입력하세요. 교실에서는 번호나 별명을 추천합니다.</p>
+      <textarea id="rouletteNames" rows="4">김선생, 이선생, 박선생, 최선생, 정선생, 강선생</textarea>
+      <div class="row mt">
+        <button class="btn" onclick="applyNames()">룰렛에 반영</button>
+        <button class="btn pink" id="spinBtn" onclick="spinWheel()">🎡 돌리기!</button>
+      </div>
+      <p class="mt" id="rouletteResult" style="font-size:20px;font-weight:850">두근두근… 돌려 보세요.</p>
+    </div>
+    <div class="wheel-box"><canvas id="wheel" width="640" height="640"></canvas></div>
+  </div>
+  <p class="small mt">교실 활용: 발표자 뽑기, 모둠 순서, 청소 당번, 경품 추첨. “선생님이 골랐다”는 원망이 사라지는 마법의 도구입니다.</p>
+ </div>
+</section>
+
+<!-- 23 화이트보드 메모 -->
+<section class="slide" data-title="화이트보드 메모지 · 분류 토의" data-time="1:02–1:20" data-sec="교실 참여 기능">
+ <div class="wrap top">
+  <div class="eyebrow">화이트보드 메모지</div>
+  <h2 style="font-size:clamp(26px,4.6vw,40px)">생각을 붙이고, 분류해 봅시다</h2>
+  <div class="row" style="flex-wrap:nowrap">
+    <input type="text" id="noteInput" maxlength="60" placeholder="메모 한 줄 (개인정보는 빼고!)" autocomplete="off">
+    <select id="noteCat" style="width:auto;flex:none">
+      <option>해보고 싶은 것</option><option>궁금한 것</option><option>교실 아이디어</option>
+    </select>
+    <button class="btn" style="flex:none" onclick="sendNote()">붙이기</button>
+  </div>
+  <p class="status mt" id="noteStatus">메모를 누른 뒤 다른 칸을 누르면 이동합니다. (토의하며 분류 바꾸기)</p>
+  <div class="board mt" id="board">
+    <div class="col c1" data-cat="해보고 싶은 것"><h3>🌟 해보고 싶은 것</h3><div class="col-notes"></div></div>
+    <div class="col c2" data-cat="궁금한 것"><h3>❓ 궁금한 것</h3><div class="col-notes"></div></div>
+    <div class="col c3" data-cat="교실 아이디어"><h3>💡 교실 아이디어</h3><div class="col-notes"></div></div>
+  </div>
+  <div class="row mt"><button class="btn light" onclick="loadNotes()">↻ 메모 새로고침</button>
+  <span class="small">교실 활용: 브레인스토밍, 찬반 토의 근거 모으기, 수업 소감 분류하기.</span></div>
+ </div>
+</section>
+
+<!-- 24 실습 개요 -->
+<section class="slide" data-title="내 웹페이지 실습 ① 주제 정하기" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
+ <div class="wrap">
+  <div class="eyebrow">내 웹페이지 만들기 실습 ①</div>
+  <h2>주제는 작게, 완성은 확실하게</h2>
+  <p class="lead">25분 실습의 목표는 “내일 수업에 쓸 수 있는 링크 1개”입니다. 거창한 포털 말고, 한 가지 기능만 있는 페이지로 시작하세요.</p>
+  <div class="grid3">
+    <div class="card"><div class="icon">🎮</div><h3>게임형</h3><p class="small">분류 게임, 카드 뒤집기, 퀴즈 5문항</p></div>
+    <div class="card"><div class="icon">📖</div><h3>자료형</h3><p class="small">단원 핵심 정리, 전후 비교, 모션 제목 슬라이드</p></div>
+    <div class="card"><div class="icon">🏠</div><h3>학급형</h3><p class="small">우리 반 소개, 시간표, 칭찬 룰렛, 공지 페이지</p></div>
+  </div>
+  <div class="warn mt">🎯 주제 정하기 팁: “학년 + 과목 + 한 가지 기능”으로 좁히세요. 예) “4학년 수학 분수 카드 뒤집기”. 좁을수록 오늘 안에 완성됩니다.</div>
+ </div>
+</section>
+
+<!-- 25 실습 프롬프트 템플릿 -->
+<section class="slide" data-title="내 웹페이지 실습 ② 뮤즈에게 시키기" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
+ <div class="wrap top">
+  <div class="eyebrow">내 웹페이지 만들기 실습 ②</div>
+  <h2>템플릿에 빈칸만 채워 시키세요</h2>
+  <div class="prompt" id="p-template">초등 [학년]학년 [과목] 수업용 HTML 단일 파일 웹페이지를 만들어줘.
+주제는 [주제]이고, 핵심 기능은 [카드 뒤집기 / 분류 게임 / 퀴즈 / 룰렛 중 하나]야.
+조건: 밝은 Apple 스타일, 큰 글씨, 모바일·태블릿 터치 지원, 한 화면에 맞춤, 개인정보 입력 칸 없음.
+제목과 설명 문구는 초등학생이 이해하기 쉽게 써줘. 완성 파일 하나로 줘.</div>
+  <div class="row mt">
+    <button class="btn" onclick="copyText('p-template',this)">📋 템플릿 복사</button>
+    <span class="small">복사 → 뮤즈에 붙여넣기 → [빈칸]만 내 주제로 바꾸기. 그다음은 결과를 열어 보고 고칠 점을 말로 지시하면 됩니다.</span>
+  </div>
+  <div class="grid3 mt">
+    <div class="card"><h3>고치기 주문 예시 1</h3><p class="small">“제목을 더 크게, 버튼은 파란색으로 바꿔줘.”</p></div>
+    <div class="card"><h3>고치기 주문 예시 2</h3><p class="small">“문제가 너무 어려워. 한 단계 쉽게 바꿔줘.”</p></div>
+    <div class="card"><h3>고치기 주문 예시 3</h3><p class="small">“폰에서 글자가 잘려. 한 화면에 맞게 줄여줘.”</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 26 실습 다듬기 -->
+<section class="slide" data-title="내 웹페이지 실습 ③ 다듬기 체크리스트" data-time="1:20–1:45" data-sec="내 웹페이지 실습">
+ <div class="wrap">
+  <div class="eyebrow">내 웹페이지 만들기 실습 ③</div>
+  <h2>배포 전, 이 다섯 가지만 확인</h2>
+  <div class="card mt">
+    <ul class="clean" style="font-size:18px">
+      <li><span><b>폰에서 열어 봤는가</b> — 글자가 잘리거나 버튼이 작지 않은가</span></li>
+      <li><span><b>제목만 보고</b> 무엇을 하는 페이지인지 알 수 있는가</span></li>
+      <li><span><b>버튼을 눌러 봤는가</b> — 모든 버튼이 실제로 동작하는가</span></li>
+      <li><span><b>개인정보가 없는가</b> — 학생 실명·사진·성적이 들어가지 않았는가</span></li>
+      <li><span><b>오탈자를 읽어 봤는가</b> — AI도 가끔 틀립니다. 선생님 눈이 최종 검수!</span></li>
+    </ul>
+  </div>
+  <div class="fun mt">🧑‍🤝‍🧑 옆 선생님과 링크를 바꿔 열어 보세요. 만든 사람은 안 보이는 불편함이, 처음 보는 사람에게는 바로 보입니다.</div>
+ </div>
+</section>
+
+<!-- 27 배포 GitHub Pages -->
+<section class="slide" data-title="배포 ① GitHub Pages" data-time="1:45–1:55" data-sec="배포">
+ <div class="wrap">
+  <div class="eyebrow">배포 ① · GitHub Pages</div>
+  <h2>파일을 링크로 바꾸는 가장 쉬운 길</h2>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li>GitHub에 저장소(repository)를 만듭니다.</li>
+        <li><b>index.html</b> 파일을 올립니다.</li>
+        <li>Settings → Pages에서 배포를 켭니다.</li>
+        <li>잠시 기다리면 <span class="mono">아이디.github.io/저장소</span> 링크가 생깁니다.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="fun">📌 <b>이럴 때 추천:</b> 수업자료·소개 페이지처럼 “보여주는” 페이지. 무료이고, 링크가 안정적이며, 수정하면 바로 반영됩니다.</div>
+      <div class="warn mt">⚠️ 공개 저장소는 누구나 볼 수 있습니다. 학생 개인정보·내부 문서는 절대 올리지 마세요.</div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 28 배포 Cloudflare -->
+<section class="slide" data-title="배포 ② Cloudflare + 비교" data-time="1:45–1:55" data-sec="배포">
+ <div class="wrap top">
+  <div class="eyebrow">배포 ② · Cloudflare</div>
+  <h2>참여 기능까지 붙이고 싶다면</h2>
+  <p class="lead" style="font-size:18px">오늘 설문·퀴즈·메모가 모인 곳이 바로 Cloudflare입니다. 화면은 페이지가, 집계는 작은 서버(Worker)가 맡는 구조예요.</p>
+  <div class="card">
+   <table>
+    <tr><th></th><th>GitHub Pages</th><th>Cloudflare</th></tr>
+    <tr><td><b>잘하는 것</b></td><td>페이지 보여주기, 링크 공유</td><td>페이지 + 응답 집계·저장</td></tr>
+    <tr><td><b>예시</b></td><td>수업자료, 학급 소개</td><td>실시간 설문, 퀴즈 리더보드, 메모 보드</td></tr>
+    <tr><td><b>난이도</b></td><td>쉬움</td><td>조금 더 배울 게 있음</td></tr>
+    <tr><td><b>비용</b></td><td>무료</td><td>무료 범위 내 충분</td></tr>
+   </table>
+  </div>
+  <div class="fun mt">🧭 추천 순서: 먼저 GitHub Pages로 링크 공유를 익히고, “다 같이 눌러서 모으고 싶다”는 욕심이 생기면 Cloudflare로 넓히세요. 오늘 교안도 그 조합입니다.</div>
+ </div>
+</section>
+
+<!-- 29 수료 카드 -->
+<section class="slide" data-title="수료 카드 · 이름 넣어 다운로드" data-time="1:55–2:00" data-sec="마무리">
+ <div class="wrap top" style="text-align:center">
+  <div class="eyebrow">수료 카드</div>
+  <h2>오늘의 완성, 카드로 남기세요 🎓</h2>
+  <div class="row" style="justify-content:center;flex-wrap:nowrap;max-width:520px;margin:0 auto 18px">
+    <input type="text" id="certName" maxlength="12" placeholder="카드에 넣을 이름 또는 별명" autocomplete="off">
+    <button class="btn" style="flex:none" onclick="drawCert()">카드 만들기</button>
+  </div>
+  <canvas id="certCanvas" class="cert-canvas" width="1200" height="800"></canvas>
+  <div class="row mt" style="justify-content:center">
+    <button class="btn pink" onclick="downloadCert()">⬇️ 이미지 다운로드</button>
+    <span class="small">이름을 바꾸면 카드가 바로 다시 그려집니다.</span>
+  </div>
+ </div>
+</section>
+
+<!-- 30 마무리 + 초기화 -->
+<section class="slide" data-title="마무리 · 초기화 안내" data-time="1:55–2:00" data-sec="마무리">
+ <div class="wrap">
+  <div class="eyebrow">마무리</div>
+  <h2>오늘 만든 링크,<br>내일 수업에서 열어 보세요</h2>
+  <div class="grid3 mt">
+    <div class="card"><div class="icon">🔗</div><h3>링크 공유</h3><p class="small">QR로 만들어 교실 화면에 띄우면 아이들이 바로 들어옵니다.</p></div>
+    <div class="card"><div class="icon">🔁</div><h3>조금씩 고치기</h3><p class="small">한 번에 완벽하게 말고, 쓸 때마다 한 가지씩 다듬으세요.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>동료와 나누기</h3><p class="small">프롬프트 템플릿을 나누면 학교 전체 자료가 됩니다.</p></div>
+  </div>
+  <div class="card mt" style="background:#fff5f5">
+    <h3>🧹 강사용 · 연수 데이터 초기화</h3>
+    <p class="small mb">다음 연수를 위해 설문 · 워드클라우드 · 퀴즈 · 메모 데이터를 비웁니다. 되돌릴 수 없으니 연수가 끝난 뒤에만 눌러 주세요.</p>
+    <div class="row">
+      <button class="btn pink" onclick="resetAll()">데이터 초기화 (PIN 필요)</button>
+      <span class="status" id="resetStatus"></span>
+    </div>
+  </div>
+  <p class="small mt" style="text-align:center">수고하셨습니다. 이제 선생님의 웹페이지가 수업을 바꿀 차례예요. 🚀</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="navbtn light" id="prevBtn" onclick="go(cur-1)">← 이전</button>
+  <span id="secLabel"></span>
+  <span class="sp"></span>
+  <span id="pageNum">1 / 30</span>
+  <button class="navbtn" id="nextBtn" onclick="go(cur+1)">다음 →</button>
+</footer>
+
+<div id="toc" onclick="if(event.target===this)toggleToc(false)">
+  <div id="tocPanel">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="font-size:24px">목차</h3>
+      <button class="hbtn light" onclick="toggleToc(false)">닫기 ✕</button>
+    </div>
+    <p class="small mb">눌러서 바로 이동하세요. 오른쪽 숫자는 120분 중 구간입니다.</p>
+    <div id="tocList"></div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const API="https://yeonsu-poll.chaessam.workers.dev";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const slides=$$(".slide");
+let cur=0, pollTimer=null, wordTimer=null, noteTimer=null, leaderConfettiDone=false;
+
+/* ---------- 공통 ---------- */
+function voterId(){
+  let v=localStorage.getItem("yeonsu-voter");
+  if(!v){v="v-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("yeonsu-voter",v);}
+  return v;
+}
+async function api(path,opts){
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),7000);
+  try{
+    const r=await fetch(API+path,{...opts,signal:ctl.signal,headers:{"content-type":"application/json"}});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(d.error||("HTTP "+r.status));
+    return d;
+  }finally{clearTimeout(t);}
+}
+let toastT=null;
+function toast(msg){
+  const el=$("#toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2600);
+}
+async function copyText(id,btn){
+  const text=document.getElementById(id).innerText.trim();
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent="✅ 복사 완료! 뮤즈에 붙여넣으세요";
+  setTimeout(()=>btn.textContent=old,2200); toast("프롬프트를 복사했어요.");
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- 슬라이드 이동 ---------- */
+function buildToc(){
+  $("#tocList").innerHTML=slides.map((s,i)=>
+    `<button class="toc-item${i===cur?" cur":""}" onclick="go(${i});toggleToc(false)">
+       <span class="n">${i+1}</span><span>${esc(s.dataset.title)}</span><span class="tm">${esc(s.dataset.time)}</span>
+     </button>`).join("");
+}
+function toggleToc(open){ $("#toc").classList.toggle("open",open); if(open) buildToc(); }
+function clearTimers(){ [pollTimer,wordTimer,noteTimer].forEach(t=>t&&clearInterval(t)); pollTimer=wordTimer=noteTimer=null; }
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle("active",j===cur));
+  slides[cur].scrollTop=0;
+  $("#progress").style.width=((cur+1)/slides.length*100)+"%";
+  $("#pageNum").textContent=(cur+1)+" / "+slides.length;
+  $("#timeChip").textContent=slides[cur].dataset.time+" · "+slides[cur].dataset.sec;
+  $("#secLabel").textContent=slides[cur].dataset.title;
+  $("#prevBtn").disabled=cur===0; $("#nextBtn").disabled=cur===slides.length-1;
+  history.replaceState(null,"","#"+(cur+1));
+  clearTimers();
+  const title=slides[cur].dataset.title;
+  if(title.includes("결과 그래프")){ loadPoll(); pollTimer=setInterval(loadPoll,2500); }
+  if(title.includes("워드클라우드")){ loadWords(); wordTimer=setInterval(loadWords,4000); }
+  if(title.includes("키네틱")) playKinetic();
+  if(title.includes("카운트업")) playCount();
+  if(title.includes("SVG")) playSvg();
+  if(title.includes("리더보드")){ loadLeaders(false); if(!leaderConfettiDone){leaderConfettiDone=true; setTimeout(confettiBurst,350);} }
+  if(title.includes("화이트보드")){ loadNotes(); noteTimer=setInterval(loadNotes,5000); }
+  if(title.includes("수료 카드")) drawCert();
+}
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+  else if(e.key==="Home") go(0);
+  else if(e.key==="End") go(slides.length-1);
+  else if(e.key==="Escape") toggleToc(false);
+});
+/* 빈 곳 클릭으로 다음 장 (버튼·입력·카드 등 인터랙티브 요소 제외) */
+$("#deck").addEventListener("click",e=>{
+  if(e.target.closest("button,input,textarea,select,a,.card,.bin,.col,.flip-wrap,.ba,.pool,.prompt,.code,canvas,label")) return;
+  go(cur+1);
+});
+/* 스와이프 */
+let tx=0,ty=0,tTarget=null;
+document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tTarget=e.target;},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(tTarget&&tTarget.closest("button,input,textarea,select,.chip-item,.ba,.bin,.col,.note,#tocPanel")) return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6) go(cur+(dx<0?1:-1));
+},{passive:true});
+
+/* ---------- 실시간 설문 ---------- */
+const CHOICES=["수업자료 만들기","생활기록부","평가","학교업무"];
+const COLORS=["#0066cc","#34c759","#ff9500","#af52de"];
+let myChoice=localStorage.getItem("yeonsu-choice")||"";
+function renderPollOpts(){
+  $("#pollOpts").innerHTML=CHOICES.map((c,i)=>
+    `<button class="poll-opt${c===myChoice?" picked":""}" onclick="vote('${c}')">${i+1}. ${c}${c===myChoice?" ✓":""}</button>`).join("");
+}
+async function vote(choice){
+  myChoice=choice; localStorage.setItem("yeonsu-choice",choice); renderPollOpts();
+  $("#pollStatus").textContent="보내는 중…";
+  try{
+    const d=await api("/vote",{method:"POST",body:JSON.stringify({choice,voter:voterId()})});
+    renderPollChart(d);
+    $("#pollStatus").textContent="✅ 집계됐어요! 다음 장에서 결과를 같이 봐요.";
+  }catch(e){ $("#pollStatus").textContent="⚠️ 전송에 실패했어요. 인터넷을 확인하고 다시 눌러 주세요."; }
+}
+function renderPollChart(d){
+  const counts=d.counts||{}; const total=d.total??CHOICES.reduce((a,c)=>a+(counts[c]||0),0);
+  $("#pollTotal").textContent="총 "+total+"명 응답 · 실시간 갱신 중";
+  $("#pollChart").innerHTML=CHOICES.map((c,i)=>{
+    const n=counts[c]||0, pct=total?Math.round(n/total*100):0;
+    return `<div class="bar-row"><div class="bar-top"><span>${c}</span><span>${n}명 · ${pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${pct}%;background:${COLORS[i]}"></div></div></div>`;
+  }).join("");
+}
+async function loadPoll(){
+  try{ renderPollChart(await api("/results")); }
+  catch(e){ $("#pollTotal").textContent="⚠️ 결과를 불러오지 못했어요. 새로고침을 눌러 보세요."; }
+}
+
+/* ---------- 워드클라우드 ---------- */
+let localWords=[];
+function normWords(d){
+  let arr=[];
+  if(Array.isArray(d)) arr=d;
+  else if(Array.isArray(d.words)) arr=d.words;
+  else if(d.counts&&typeof d.counts==="object") arr=Object.entries(d.counts).map(([word,count])=>({word,count}));
+  else if(d.words&&typeof d.words==="object") arr=Object.entries(d.words).map(([word,count])=>({word,count}));
+  return arr.map(w=>typeof w==="string"?{word:w,count:1}:{word:String(w.word??w.text??""),count:Number(w.count??w.n??1)})
+            .filter(w=>w.word).sort((a,b)=>b.count-a.count).slice(0,60);
+}
+function renderCloud(words){
+  if(!words.length){ $("#cloud").innerHTML='<span style="font-size:20px;color:#6e6e73">아직 단어가 없어요. 첫 단어를 던져 보세요!</span>'; return; }
+  const max=Math.max(...words.map(w=>w.count));
+  $("#cloud").innerHTML=words.map((w,i)=>{
+    const size=18+Math.round((w.count/max)*46);
+    const rot=(i%5-2)*3;
+    return `<span style="font-size:${size}px;color:${COLORS[i%4]};transform:rotate(${rot}deg)" title="${w.count}회">${esc(w.word)}</span>`;
+  }).join("");
+}
+async function loadWords(){
+  try{
+    const words=normWords(await api("/words"));
+    renderCloud(words.length?words:localWords);
+    $("#wordStatus").textContent="많이 나온 단어일수록 크게 보입니다. (자동 갱신 중)";
+  }catch(e){
+    renderCloud(localWords);
+    $("#wordStatus").textContent="서버 연결 전이라 이 기기에 보낸 단어만 보여요.";
+  }
+}
+async function sendWord(){
+  const input=$("#wordInput"); const word=input.value.trim().replace(/\s+/g," ");
+  if(!word){ toast("단어를 입력해 주세요."); return; }
+  input.value="";
+  const found=localWords.find(w=>w.word===word);
+  if(found) found.count++; else localWords.push({word,count:1});
+  renderCloud([...localWords].sort((a,b)=>b.count-a.count));
+  try{
+    const d=await api("/word",{method:"POST",body:JSON.stringify({word,voter:voterId()})});
+    const words=normWords(d); if(words.length) renderCloud(words); else loadWords();
+    toast("“"+word+"” 단어를 구름에 띄웠어요 ☁️");
+  }catch(e){ toast("이 기기 구름에 먼저 띄웠어요. 서버 연결 후 다시 보내 보세요."); }
+}
+$("#wordInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendWord();});
+
+/* ---------- 모션그래픽 ---------- */
+function playKinetic(){
+  const el=$("#kinetic"); const text="오늘은 내가 만든다!";
+  el.innerHTML=[...text].map((ch,i)=>`<span style="animation-delay:${i*0.07}s;color:${i>=4&&i<=6?"#af52de":i>=8?"#ff2d55":"#1d1d1f"}">${ch===" "?"&nbsp;":esc(ch)}</span>`).join("");
+  el.classList.remove("play"); void el.offsetWidth; el.classList.add("play");
+}
+function playCount(){
+  $$(".count").forEach(el=>{
+    const target=+el.dataset.target, suffix=el.dataset.suffix||"";
+    const t0=performance.now(), dur=1500;
+    (function step(t){
+      const p=Math.min(1,(t-t0)/dur), eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased).toLocaleString("ko-KR")+suffix;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  });
+  $$(".gfill").forEach(el=>{ el.style.width="0"; requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.width=el.dataset.w+"%")); });
+}
+function playSvg(){
+  const s=$("#svgStage"); s.classList.remove("playing"); void s.offsetWidth; s.classList.add("playing");
+}
+$("#baRange").addEventListener("input",e=>{
+  $("#baAfter").style.clipPath=`inset(0 0 0 ${e.target.value}%)`;
+});
+
+/* ---------- 드래그 분류 게임 ---------- */
+const GAME_ITEMS=[
+  {label:"🐶 강아지",cat:"동물"},{label:"🦋 나비",cat:"동물"},{label:"🐠 금붕어",cat:"동물"},
+  {label:"🌲 소나무",cat:"식물"},{label:"🌻 해바라기",cat:"식물"},{label:"🌸 벚꽃",cat:"식물"},
+  {label:"🎒 책가방",cat:"물건"},{label:"✏️ 연필",cat:"물건"},{label:"🪑 의자",cat:"물건"}
+];
+let gameScore=0, selectedChip=null;
+function resetGame(){
+  gameScore=0; selectedChip=null;
+  $("#gameScore").textContent="점수 0 / 9";
+  $("#gameMsg").textContent="교실 활용: 과학 분류, 국어 품사, 사회 지역 구분까지 카드만 바꾸면 됩니다.";
+  $$(".bin-items").forEach(b=>b.innerHTML="");
+  const items=[...GAME_ITEMS].sort(()=>Math.random()-.5);
+  $("#pool").innerHTML=items.map(it=>
+    `<button class="chip-item" data-cat="${it.cat}">${it.label}</button>`).join("");
+  $$(".chip-item").forEach(chip=>attachDrag(chip));
+}
+function judge(chip,bin){
+  if(chip.classList.contains("done")) return;
+  if(chip.dataset.cat===bin.dataset.cat){
+    chip.classList.add("done"); chip.classList.remove("selected");
+    chip.style.transform=""; bin.querySelector(".bin-items").appendChild(chip);
+    gameScore++; selectedChip=null;
+    $("#gameScore").textContent=`점수 ${gameScore} / 9`;
+    $("#gameMsg").textContent=gameScore===9?"🎉 전부 맞혔어요! 분류 완료!":"✅ 정답! 잘하고 있어요.";
+    if(gameScore===9) confettiBurst();
+  }else{
+    chip.classList.remove("shake"); void chip.offsetWidth; chip.classList.add("shake");
+    chip.style.transform="";
+    $("#gameMsg").textContent="🤔 앗, 그 칸은 아니에요. 다시 생각해 보세요!";
+  }
+}
+function attachDrag(chip){
+  let sx=0,sy=0,moved=false,dragging=false;
+  chip.addEventListener("pointerdown",e=>{
+    if(chip.classList.contains("done")) return;
+    sx=e.clientX; sy=e.clientY; moved=false; dragging=true;
+    chip.setPointerCapture(e.pointerId);
+  });
+  chip.addEventListener("pointermove",e=>{
+    if(!dragging) return;
+    const dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>8) moved=true;
+    if(moved){
+      chip.style.transform=`translate(${dx}px,${dy}px) scale(1.06)`;
+      chip.style.zIndex=20;
+      $$(".bin").forEach(b=>{
+        const r=b.getBoundingClientRect();
+        b.classList.toggle("hot",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom);
+      });
+    }
+  });
+  chip.addEventListener("pointerup",e=>{
+    dragging=false; chip.style.zIndex="";
+    $$(".bin").forEach(b=>b.classList.remove("hot"));
+    if(!moved){
+      $$(".chip-item").forEach(c=>c.classList.remove("selected"));
+      if(selectedChip===chip){ selectedChip=null; }
+      else{ selectedChip=chip; chip.classList.add("selected"); $("#gameMsg").textContent="카드를 골랐어요. 이제 알맞은 칸을 눌러 주세요."; }
+      return;
+    }
+    const bin=$$(".bin").find(b=>{
+      const r=b.getBoundingClientRect();
+      return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+    });
+    if(bin) judge(chip,bin); else chip.style.transform="";
+  });
+  chip.addEventListener("pointercancel",()=>{dragging=false;chip.style.transform="";});
+}
+$$(".bin").forEach(bin=>bin.addEventListener("click",()=>{
+  if(selectedChip) judge(selectedChip,bin);
+}));
+
+/* ---------- 실시간 퀴즈 ---------- */
+const QUIZ=[
+  {q:"웹페이지의 뼈대(제목·버튼 위치)를 만드는 언어는?",opts:["CSS","HTML","JavaScript","엑셀"],answer:1,why:"HTML이 뼈대, CSS는 인테리어, JavaScript는 움직임 담당이에요."},
+  {q:"좋은 프롬프트에 꼭 들어가면 좋은 것은?",opts:["느낌적인 느낌","대상 학년과 조건","긴 인사말","이모지 20개"],answer:1,why:"대상·목표·조건·형식을 정해 주면 결과가 정확해져요."},
+  {q:"만든 웹페이지를 다른 사람이 열 수 있게 하는 것을 뭐라고 할까요?",opts:["백업","배포","압축","캡처"],answer:1,why:"배포하면 링크가 생겨서 QR로도 공유할 수 있어요."}
+];
+let quizIdx=0, quizScore=0, quizStartAt=0, quizNameVal="";
+function startQuiz(){
+  quizNameVal=$("#quizName").value.trim();
+  if(!quizNameVal){ toast("별명을 먼저 입력해 주세요."); $("#quizName").focus(); return; }
+  quizIdx=0; quizScore=0; $("#quizStartBtn").disabled=true;
+  showQuestion();
+}
+function showQuestion(){
+  const item=QUIZ[quizIdx]; quizStartAt=Date.now();
+  $("#quizArea").innerHTML=
+    `<p class="pill b">${quizIdx+1} / ${QUIZ.length}번 문제</p>
+     <h3 class="mt" style="font-size:23px;line-height:1.4">${esc(item.q)}</h3>
+     <div class="mt">${item.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i},this)">${i+1}. ${esc(o)}</button>`).join("")}</div>
+     <p class="small">현재 점수 ${quizScore}점 · 빠를수록 보너스!</p>`;
+}
+async function answerQuiz(i,btn){
+  const item=QUIZ[quizIdx];
+  const opts=$$(".quiz-opt"); opts.forEach(b=>b.disabled=true);
+  opts[item.answer].classList.add("right");
+  let gained=0;
+  if(i===item.answer){
+    const sec=(Date.now()-quizStartAt)/1000;
+    gained=100+Math.max(0,Math.round(50-sec*5));
+    quizScore+=gained;
+  }else btn.classList.add("wrong");
+  const last=quizIdx===QUIZ.length-1;
+  $("#quizArea").insertAdjacentHTML("beforeend",
+    `<div class="fun mt">${i===item.answer?`🎉 정답! +${gained}점`:"아쉬워요!"} ${esc(item.why)}</div>
+     <button class="btn mt" onclick="${last?"finishQuiz()":"nextQuestion()"}">${last?"결과 전송하고 순위 보기 →":"다음 문제 →"}</button>`);
+}
+function nextQuestion(){ quizIdx++; showQuestion(); }
+let localLeaders=[];
+async function finishQuiz(){
+  $("#quizArea").innerHTML=`<h3 style="font-size:26px">🏁 ${esc(quizNameVal)} 선생님, ${quizScore}점!</h3>
+    <p class="small mt">점수를 리더보드로 보내는 중…</p>`;
+  localLeaders.push({name:quizNameVal,score:quizScore});
+  try{
+    await api("/quiz",{method:"POST",body:JSON.stringify({name:quizNameVal,nickname:quizNameVal,score:quizScore,total:QUIZ.length,voter:voterId()})});
+  }catch(e){ /* 서버 전이면 이 기기 순위에만 표시 */ }
+  $("#quizStartBtn").disabled=false;
+  confettiBurst();
+  setTimeout(()=>go(cur+1),900);
+}
+function normLeaders(d){
+  let arr=[];
+  if(Array.isArray(d)) arr=d;
+  else if(Array.isArray(d.leaders)) arr=d.leaders;
+  else if(Array.isArray(d.results)) arr=d.results;
+  else if(Array.isArray(d.leaderboard)) arr=d.leaderboard;
+  return arr.map(x=>({name:String(x.name??x.nickname??"익명"),score:Number(x.score??0)}))
+            .sort((a,b)=>b.score-a.score).slice(0,10);
+}
+async function loadLeaders(manual){
+  try{
+    const leaders=normLeaders(await api("/quiz"));
+    renderLeaders(leaders.length?leaders:localLeaders);
+    $("#leaderStatus").textContent=leaders.length?"실시간 순위입니다.":"아직 서버 기록이 없어 이 기기 기록만 보여요.";
+  }catch(e){
+    renderLeaders(localLeaders);
+    $("#leaderStatus").textContent="서버 연결 전이라 이 기기 기록만 보여요.";
+  }
+  if(manual) toast("순위를 새로 불러왔어요.");
+}
+function renderLeaders(leaders){
+  if(!leaders.length){ $("#leaders").innerHTML='<p class="small">아직 기록이 없어요. 앞 장에서 퀴즈를 마치고 돌아오세요!</p>'; return; }
+  const medals=["🥇","🥈","🥉"];
+  $("#leaders").innerHTML=leaders.map((l,i)=>
+    `<div class="leader"><span class="rank">${medals[i]||(i+1)+"위"}</span><span>${esc(l.name)}</span><span class="score">${l.score}점</span></div>`).join("");
+}
+
+/* ---------- 룰렛 ---------- */
+let wheelNames=[], wheelRot=0, spinning=false;
+function parseNames(){
+  return $("#rouletteNames").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean).slice(0,16);
+}
+function drawWheel(){
+  wheelNames=parseNames();
+  const cv=$("#wheel"), ctx=cv.getContext("2d"), S=cv.width, C=S/2;
+  ctx.clearRect(0,0,S,S);
+  if(!wheelNames.length){ ctx.fillStyle="#e8e8ed"; ctx.beginPath(); ctx.arc(C,C,C-6,0,7); ctx.fill(); return; }
+  const seg=Math.PI*2/wheelNames.length;
+  wheelNames.forEach((name,i)=>{
+    const a0=-Math.PI/2+i*seg, a1=a0+seg;
+    ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,C-6,a0,a1); ctx.closePath();
+    ctx.fillStyle=COLORS[i%4]; ctx.fill();
+    ctx.strokeStyle="#fff"; ctx.lineWidth=5; ctx.stroke();
+    ctx.save(); ctx.translate(C,C); ctx.rotate(a0+seg/2);
+    ctx.fillStyle="#fff"; ctx.font="800 34px -apple-system,'Apple SD Gothic Neo',sans-serif";
+    ctx.textAlign="right"; ctx.textBaseline="middle";
+    ctx.fillText(name.slice(0,7),C-34,0); ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(C,C,58,0,7); ctx.fillStyle="#fff"; ctx.fill();
+  ctx.fillStyle="#1d1d1f"; ctx.font="900 30px -apple-system,sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("발표",C,C);
+}
+function applyNames(){ drawWheel(); toast(wheelNames.length+"명을 룰렛에 반영했어요."); }
+function spinWheel(){
+  drawWheel();
+  if(spinning) return;
+  if(wheelNames.length<2){ toast("이름을 2명 이상 입력해 주세요."); return; }
+  spinning=true; $("#spinBtn").disabled=true;
+  $("#rouletteResult").textContent="돌아갑니다… 누구일까요? 👀";
+  wheelRot+=360*5+Math.random()*360;
+  const cv=$("#wheel"); cv.style.transform=`rotate(${wheelRot}deg)`;
+  setTimeout(()=>{
+    const seg=360/wheelNames.length;
+    const idx=Math.floor(((360-(wheelRot%360))%360)/seg)%wheelNames.length;
+    $("#rouletteResult").innerHTML=`🎉 오늘의 발표자는 <span style="color:#ff2d55">${esc(wheelNames[idx])}</span> 선생님!`;
+    spinning=false; $("#spinBtn").disabled=false; confettiBurst();
+  },4350);
+}
+
+/* ---------- 화이트보드 메모 ---------- */
+let localNotes=[], selectedNote=null;
+const noteOverrides={};
+function normNotes(d){
+  let arr=[];
+  if(Array.isArray(d)) arr=d;
+  else if(Array.isArray(d.notes)) arr=d.notes;
+  return arr.map(n=>typeof n==="string"
+    ?{id:n,text:n,category:"해보고 싶은 것"}
+    :{id:String(n.id??n.text??""),text:String(n.text??n.note??""),category:String(n.category??"해보고 싶은 것")})
+    .filter(n=>n.text);
+}
+function renderNotes(notes){
+  $$("#board .col").forEach(col=>{
+    const cat=col.dataset.cat;
+    const mine=notes.filter(n=>(noteOverrides[n.id]||n.category)===cat);
+    col.querySelector(".col-notes").innerHTML=mine.length
+      ?mine.map(n=>`<div class="note${selectedNote===n.id?" selected":""}" data-id="${esc(n.id)}" onclick="pickNote(event,'${esc(n.id).replace(/'/g,"\\'")}')">${esc(n.text)}</div>`).join("")
+      :'<p class="small" style="margin-top:12px">아직 비어 있어요.</p>';
+  });
+}
+let currentNotes=[];
+async function loadNotes(){
+  try{
+    const notes=normNotes(await api("/notes"));
+    currentNotes=notes.length?notes:localNotes;
+    $("#noteStatus").textContent="메모를 누른 뒤 다른 칸을 누르면 이동합니다. (자동 갱신 중)";
+  }catch(e){
+    currentNotes=localNotes;
+    $("#noteStatus").textContent="서버 연결 전이라 이 기기 메모만 보여요. 메모를 누른 뒤 다른 칸을 누르면 이동합니다.";
+  }
+  renderNotes(currentNotes);
+}
+async function sendNote(){
+  const input=$("#noteInput"); const text=input.value.trim();
+  const category=$("#noteCat").value;
+  if(!text){ toast("메모 내용을 입력해 주세요."); return; }
+  input.value="";
+  const note={id:"local-"+Date.now(),text,category};
+  localNotes.push(note); currentNotes=[...currentNotes.filter(n=>n.id!==note.id),note];
+  renderNotes(currentNotes);
+  try{
+    const d=await api("/note",{method:"POST",body:JSON.stringify({text,category,voter:voterId()})});
+    const notes=normNotes(d); if(notes.length){currentNotes=notes;renderNotes(notes);} else loadNotes();
+    toast("메모를 붙였어요 📌");
+  }catch(e){ toast("이 기기 보드에 먼저 붙였어요."); }
+}
+$("#noteInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendNote();});
+function pickNote(e,id){
+  e.stopPropagation();
+  selectedNote=selectedNote===id?null:id;
+  renderNotes(currentNotes);
+  if(selectedNote) toast("메모를 골랐어요. 옮길 칸을 눌러 주세요.");
+}
+$$("#board .col").forEach(col=>col.addEventListener("click",()=>{
+  if(!selectedNote) return;
+  noteOverrides[selectedNote]=col.dataset.cat;
+  const n=currentNotes.find(x=>x.id===selectedNote);
+  if(n) n.category=col.dataset.cat;
+  selectedNote=null; renderNotes(currentNotes);
+  toast("메모를 옮겼어요. 토의 분류가 바뀌었네요!");
+}));
+
+/* ---------- 수료 카드 ---------- */
+function drawCert(){
+  const cv=$("#certCanvas"), ctx=cv.getContext("2d");
+  const name=($("#certName").value.trim()||"선생님");
+  const grad=ctx.createLinearGradient(0,0,1200,800);
+  grad.addColorStop(0,"#e8f0fe"); grad.addColorStop(.55,"#f6e8fd"); grad.addColorStop(1,"#ffe8ec");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,1200,800);
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath(); ctx.roundRect(56,56,1088,688,44); ctx.fill();
+  ctx.strokeStyle="#0066cc"; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.roundRect(84,84,1032,632,34); ctx.stroke();
+  ctx.textAlign="center";
+  ctx.fillStyle="#0066cc"; ctx.font="800 34px -apple-system,'Apple SD Gothic Neo',sans-serif";
+  ctx.fillText("🎓 2시간 교사 연수 수료 카드",600,190);
+  ctx.fillStyle="#1d1d1f"; ctx.font="900 92px -apple-system,'Apple SD Gothic Neo',sans-serif";
+  ctx.fillText(name,600,330);
+  ctx.fillStyle="#424245"; ctx.font="600 36px -apple-system,'Apple SD Gothic Neo',sans-serif";
+  ctx.fillText("나만의 웹페이지 + HTML 수업자료 만들기",600,430);
+  ctx.font="500 30px -apple-system,'Apple SD Gothic Neo',sans-serif"; ctx.fillStyle="#6e6e73";
+  ctx.fillText("뮤즈 설치 · 실시간 참여 · 모션그래픽 · 배포까지 완주!",600,492);
+  const today=new Date();
+  ctx.fillText(`${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`,600,600);
+  ctx.font="800 28px -apple-system,'Apple SD Gothic Neo',sans-serif"; ctx.fillStyle="#af52de";
+  ctx.fillText("오늘 만든 링크, 내일 수업에서 열어 보세요 🚀",600,662);
+}
+$("#certName").addEventListener("input",drawCert);
+function downloadCert(){
+  drawCert();
+  const a=document.createElement("a");
+  a.download="수료카드-"+($("#certName").value.trim()||"선생님")+".png";
+  a.href=$("#certCanvas").toDataURL("image/png");
+  a.click(); toast("수료 카드 이미지를 저장했어요 🎓");
+}
+
+/* ---------- 초기화 ---------- */
+async function resetAll(){
+  const pin=prompt("강사용 초기화입니다. PIN을 입력하세요.");
+  if(pin===null) return;
+  if(!confirm("설문·워드클라우드·퀴즈·메모 데이터를 모두 지울까요? 되돌릴 수 없습니다.")) return;
+  $("#resetStatus").textContent="초기화 중…";
+  try{
+    await api("/reset",{method:"POST",body:JSON.stringify({pin:String(pin).trim()})});
+    localWords=[]; localNotes=[]; localLeaders=[]; currentNotes=[];
+    Object.keys(noteOverrides).forEach(k=>delete noteOverrides[k]);
+    myChoice=""; localStorage.removeItem("yeonsu-choice"); renderPollOpts();
+    $("#resetStatus").textContent="✅ 초기화 완료. 다음 연수 준비 끝!";
+    toast("데이터를 초기화했어요 🧹");
+  }catch(e){
+    $("#resetStatus").textContent="⚠️ 초기화에 실패했어요. PIN을 확인해 주세요.";
+  }
+}
+
+/* ---------- 컨페티 ---------- */
+function confettiBurst(){
+  const cv=$("#confetti"), ctx=cv.getContext("2d");
+  cv.width=innerWidth; cv.height=innerHeight;
+  const parts=Array.from({length:150},()=>({
+    x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.35,
+    w:7+Math.random()*8, h:10+Math.random()*10,
+    vy:3+Math.random()*4.5, vx:-2+Math.random()*4,
+    rot:Math.random()*Math.PI, vr:-.12+Math.random()*.24,
+    color:COLORS[Math.floor(Math.random()*4)]
+  }));
+  const t0=performance.now();
+  (function frame(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    if(t-t0<2600) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  })(t0);
+}
+
+/* ---------- 시작 ---------- */
+renderPollOpts(); resetGame(); drawWheel(); drawCert(); buildToc();
+const startIdx=parseInt((location.hash||"").replace("#",""),10);
+go(Number.isFinite(startIdx)&&startIdx>=1?startIdx-1:0);
+</script>
+</body>
+</html>
