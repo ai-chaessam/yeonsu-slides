@@ -286,6 +286,16 @@
   .poll-btn.mine{border-color:#0071e3;box-shadow:0 0 0 2px rgba(0,113,227,.25)}
   .poll-meta{margin-top:22px;color:#6e6e73;font-size:17px}
   .poll-meta b{color:#1d1d1f}
+  .poll-btn .check{font-size:26px;font-weight:900;color:#0071e3;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+  .poll-btn.mine .check{opacity:1;transform:scale(1)}
+  .result-list{display:grid;gap:22px;margin-top:38px;max-width:1020px}
+  .result-row .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+  .result-row .rname{font-size:clamp(24px,3.4vw,40px);font-weight:800;letter-spacing:-.02em}
+  .result-row .rpct{font-size:clamp(28px,4.4vw,54px);font-weight:900;color:#0071e3;letter-spacing:-.03em}
+  .result-row .rcnt{color:#6e6e73;font-size:18px;font-weight:650}
+  .result-track{height:clamp(30px,4.6vw,52px);background:#ebebef;border-radius:999px;overflow:hidden}
+  .result-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0071e3,#42a5f5);transition:width .9s cubic-bezier(.22,1,.36,1)}
+  .result-row.mine .rname::after{content:" · 내 선택";color:#0071e3;font-size:.55em;font-weight:800}
   @media(max-width:720px){.poll-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -728,14 +738,21 @@ addSlide(
 })();
 
 
-/* 실시간 설문 (목차 다음) */
+/* 실시간 설문 (목차 다음) — 선택만, 결과는 다음 장 */
 addSlide(
   '<div class="inner"><div class="kicker rv" style="--d:0">Ice Breaking · 실시간 설문</div>'
   + '<h2 class="title rv" style="--d:1;margin-top:20px">AI한테 맡기면<br><span class="hl">제일 속 시원할 업무</span>는?</h2>'
-  + '<p class="lead rv" style="--d:2;margin-top:16px">각자 기기에서 하나만 눌러 주세요. 결과가 실시간으로 모입니다.</p>'
+  + '<p class="lead rv" style="--d:2;margin-top:16px">각자 기기에서 하나만 눌러 주세요. 결과는 다음 장에서 공개합니다.</p>'
   + '<div class="poll-grid rv" style="--d:3" id="pollGrid"></div>'
-  + '<div class="poll-meta rv" style="--d:4" id="pollMeta">불러오는 중…</div></div>',
+  + '<div class="poll-meta rv" style="--d:4" id="pollMeta">하나를 눌러 주세요</div></div>',
   "poll", "실시간 설문", "실시간 설문", "#0071e3"
+);
+addSlide(
+  '<div class="inner"><div class="kicker rv" style="--d:0">Ice Breaking · 결과 공개</div>'
+  + '<h2 class="title rv" style="--d:1;margin-top:20px">결과는 <span class="hl">이렇습니다</span> 🎉</h2>'
+  + '<div class="result-list rv" style="--d:2" id="resultList"></div>'
+  + '<div class="poll-meta rv" style="--d:3" id="resultMeta">불러오는 중…</div></div>',
+  "poll-result", "설문 결과", "설문 결과", "#0071e3"
 );
 
 /* 섹션 구분 + 카드 */
@@ -915,7 +932,8 @@ document.getElementById("tocClose").addEventListener("click", function(){ toggle
   var html = '<div class="toc-sec"><h3>시작</h3><div class="toc-list">'
     + '<button type="button" data-goto="0"><b>00</b>표지</button>'
     + '<button type="button" data-goto="1"><b>—</b>오늘의 여정</button>'
-    + '<button type="button" data-goto="2"><b>—</b>실시간 설문</button></div></div>';
+    + '<button type="button" data-goto="2"><b>—</b>실시간 설문</button>'
+    + '<button type="button" data-goto="3"><b>—</b>설문 결과</button></div></div>';
   SECTIONS.forEach(function(sec, si){
     html += '<div class="toc-sec"><h3>PART '+sec.n+' · '+sec.t+'</h3><div class="toc-list">'
       + '<button type="button" data-goto="'+secStart[si+1]+'"><b>'+sec.n+'</b>'+sec.t+' 소개</button>'
@@ -938,39 +956,46 @@ document.getElementById("fsBtn").addEventListener("click", toggleFs);
 
 
 
-/* 실시간 설문 로직 */
+/* 실시간 설문 로직 — 선택 장은 결과 숨김, 다음 장에서 그래프 공개 */
 (function(){
   var API="https://yeonsu-poll.chaessam.workers.dev";
   var CHOICES=["수업자료 만들기","생활기록부","평가","학교업무"];
   var grid=document.getElementById("pollGrid"), meta=document.getElementById("pollMeta");
+  var list=document.getElementById("resultList"), rmeta=document.getElementById("resultMeta");
   if(!grid) return;
   var voter=localStorage.getItem("yeonsu-poll-voter");
   if(!voter){ voter="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem("yeonsu-poll-voter",voter); }
   var mine=localStorage.getItem("yeonsu-poll-choice")||"";
   grid.innerHTML=CHOICES.map(function(c){
-    return '<button type="button" class="poll-btn'+(c===mine?" mine":"")+'" data-choice="'+c+'"><span class="fill"></span><span class="row"><span class="name">'+c+'</span><span class="pct">0%</span></span><div class="cnt">0명</div></button>';
+    return '<button type="button" class="poll-btn'+(c===mine?" mine":"")+'" data-choice="'+c+'"><span class="row"><span class="name">'+c+'</span><span class="check">✓</span></span></button>';
   }).join("");
+  if(list) list.innerHTML=CHOICES.map(function(c){
+    return '<div class="result-row" data-choice="'+c+'"><div class="rhead"><span class="rname">'+c+'</span><span><span class="rpct">0%</span> <span class="rcnt">0명</span></span></div><div class="result-track"><div class="result-bar"></div></div></div>';
+  }).join("");
+  var last=null;
   function render(d){
-    var total=d.total||0;
-    grid.querySelectorAll(".poll-btn").forEach(function(b){
-      var c=b.dataset.choice, n=(d.counts&&d.counts[c])||0, pct=total?Math.round(n/total*100):0;
-      b.querySelector(".fill").style.width=pct+"%";
-      b.querySelector(".pct").textContent=pct+"%";
-      b.querySelector(".cnt").textContent=n+"명";
-      b.classList.toggle("mine", c===mine);
+    if(d) last=d; d=last;
+    var total=(d&&d.total)||0;
+    grid.querySelectorAll(".poll-btn").forEach(function(b){ b.classList.toggle("mine", b.dataset.choice===mine); });
+    meta.innerHTML=mine?("선택 완료: <b>"+mine+"</b> · 다시 눌러 바꿀 수 있어요. 결과는 다음 장에서!"):"하나를 눌러 주세요";
+    if(list) list.querySelectorAll(".result-row").forEach(function(row){
+      var c=row.dataset.choice, n=(d&&d.counts&&d.counts[c])||0, pct=total?Math.round(n/total*100):0;
+      row.querySelector(".result-bar").style.width=pct+"%";
+      row.querySelector(".rpct").textContent=pct+"%";
+      row.querySelector(".rcnt").textContent=n+"명";
+      row.classList.toggle("mine", c===mine);
     });
-    meta.innerHTML="지금까지 <b>"+total+"명</b> 참여"+(mine?" · 내 선택: <b>"+mine+"</b> (다시 눌러 바꿀 수 있어요)":" · 하나를 눌러 주세요");
+    if(rmeta) rmeta.innerHTML="지금까지 <b>"+total+"명</b> 참여 · 실시간으로 갱신됩니다";
   }
-  function refresh(){ fetch(API+"/results",{cache:"no-store"}).then(function(r){return r.json()}).then(render).catch(function(){ meta.textContent="연결을 확인해 주세요."; }); }
+  function refresh(){ fetch(API+"/results",{cache:"no-store"}).then(function(r){return r.json()}).then(render).catch(function(){ if(rmeta) rmeta.textContent="연결을 확인해 주세요."; }); }
   grid.addEventListener("click",function(e){
     var b=e.target.closest("[data-choice]"); if(!b) return;
-    mine=b.dataset.choice; localStorage.setItem("yeonsu-poll-choice",mine);
+    mine=b.dataset.choice; localStorage.setItem("yeonsu-poll-choice",mine); render(null);
     fetch(API+"/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice:mine,voter:voter})})
       .then(function(r){return r.json()}).then(render).catch(refresh);
   });
-  refresh(); setInterval(refresh,2000);
+  render(null); refresh(); setInterval(refresh,2000);
 })();
-
 go(0,1);
 </script>
 </body>
